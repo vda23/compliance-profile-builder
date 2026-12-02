@@ -88,11 +88,10 @@ html, body {
 .btn-icon.lang-toggle { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; width: 30px; }
 
 .brand-mark {
-  display: block;
-  width: 32px;
-  height: 32px;
+  font-size: 20px; color: var(--accent);
+  width: 32px; height: 32px; border: 1px solid var(--accent-dim);
+  border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
-  object-fit: contain;
 }
 .brand-title { font-weight: 600; font-size: 14px; letter-spacing: .2px; }
 .brand-sub { font-family: var(--mono); font-size: 11px; color: var(--text-faint); }
