@@ -1,0 +1,7 @@
+/dist/
+/compliance-profile-builder
+/coverage.out
+/data/knowledge/
+/data/projects/*
+!/data/projects/example_astra_linux_baseline/
+!/data/projects/example_windows_password_policy/

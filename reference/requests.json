@@ -1,0 +1,480 @@
+{
+  "ProjectCreate": [
+    {
+      "name": "project_id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "benchmark_id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "xml_lang",
+      "kind": "str",
+      "required": false,
+      "default": "ru-RU"
+    },
+    {
+      "name": "status",
+      "kind": "str",
+      "required": false,
+      "default": "accepted"
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": "1.0"
+    }
+  ],
+  "BenchmarkUpdate": [
+    {
+      "name": "status",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "ProfileCreate": [
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "reference",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "ProfileUpdate": [
+    {
+      "name": "title",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "reference",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "SelectSet": [
+    {
+      "name": "idref",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "selected",
+      "kind": "bool",
+      "required": false,
+      "default": true
+    }
+  ],
+  "RuleCreate": [
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "selected",
+      "kind": "bool",
+      "required": false,
+      "default": false
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "idents",
+      "kind": "list",
+      "required": false,
+      "default": []
+    },
+    {
+      "name": "check_href",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "check_name",
+      "kind": "str",
+      "required": true,
+      "default": null
+    }
+  ],
+  "RuleUpdate": [
+    {
+      "name": "selected",
+      "kind": "bool",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "idents",
+      "kind": "list",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "check_href",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "check_name",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "OvalFileCreate": [
+    {
+      "name": "filename",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "product_name",
+      "kind": "str",
+      "required": false,
+      "default": "Custom"
+    },
+    {
+      "name": "product_version",
+      "kind": "str",
+      "required": false,
+      "default": "1.0"
+    },
+    {
+      "name": "schema_version",
+      "kind": "str",
+      "required": false,
+      "default": "5.11.2"
+    }
+  ],
+  "DefinitionCreate": [
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": "1"
+    },
+    {
+      "name": "class",
+      "kind": "str",
+      "required": false,
+      "default": "compliance"
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "family",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "platforms",
+      "kind": "list",
+      "required": false,
+      "default": []
+    },
+    {
+      "name": "criteria",
+      "kind": "list",
+      "required": false,
+      "default": []
+    }
+  ],
+  "DefinitionUpdate": [
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "class",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "title",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "description",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "family",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "platforms",
+      "kind": "list",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "criteria",
+      "kind": "list",
+      "required": false,
+      "default": null
+    }
+  ],
+  "TestCreate": [
+    {
+      "name": "test_type",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": "1"
+    },
+    {
+      "name": "object_ref",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "state_ref",
+      "kind": "str",
+      "required": false,
+      "default": null
+    },
+    {
+      "name": "check",
+      "kind": "str",
+      "required": false,
+      "default": "all"
+    },
+    {
+      "name": "check_existence",
+      "kind": "str",
+      "required": false,
+      "default": "at_least_one_exists"
+    },
+    {
+      "name": "comment",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "ObjectCreate": [
+    {
+      "name": "test_type",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": "1"
+    },
+    {
+      "name": "fields",
+      "kind": "dict",
+      "required": false,
+      "default": {}
+    },
+    {
+      "name": "comment",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "StateCreate": [
+    {
+      "name": "test_type",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": "1"
+    },
+    {
+      "name": "fields",
+      "kind": "dict",
+      "required": false,
+      "default": {}
+    },
+    {
+      "name": "comment",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ],
+  "VariableCreate": [
+    {
+      "name": "id",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "version",
+      "kind": "str",
+      "required": false,
+      "default": "1"
+    },
+    {
+      "name": "datatype",
+      "kind": "str",
+      "required": false,
+      "default": "int"
+    },
+    {
+      "name": "value",
+      "kind": "str",
+      "required": true,
+      "default": null
+    },
+    {
+      "name": "comment",
+      "kind": "str",
+      "required": false,
+      "default": null
+    }
+  ]
+}

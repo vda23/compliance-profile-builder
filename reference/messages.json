@@ -1,0 +1,209 @@
+{
+  "disclaimers": [
+    "Профиль создан автоматически по загруженному документу и является ЧЕРНОВИКОМ. Перед применением проверьте каждое правило: соответствие пункту документа, пути к файлам и эталонные значения для вашей версии операционной системы. Часть требований документа не проверяется техническими средствами — см. отчёт о покрытии. Любое правило можно изменить или удалить в конструкторе.",
+    "This profile was created automatically from the uploaded document and is a DRAFT. Before use, review every rule: that it matches the document item, the file paths and the reference values for your operating system version. Some requirements of the document cannot be checked by technical means — see the coverage report. Any rule can be changed or deleted in the builder."
+  ],
+  "reasons": {
+    "org_decision": [
+      "отнесено к организационным мерам при разборе документа",
+      "classified as an organisational measure during document review"
+    ],
+    "no_match": [
+      "нет уверенного сопоставления",
+      "no confident match"
+    ],
+    "org_measure": [
+      "требуется организационная мера",
+      "an organisational measure is required"
+    ]
+  },
+  "descriptions": {
+    "pattern": [
+      "соответствует шаблону",
+      "matches pattern"
+    ],
+    "boot_param": [
+      "Параметр загрузки ядра %s %s",
+      "Kernel boot parameter %s %s"
+    ],
+    "set": [
+      "задан",
+      "is set"
+    ],
+    "not_set": [
+      "не задан",
+      "is not set"
+    ],
+    "line": [
+      "Файл %s: %s строка с «%s»",
+      "File %s: %s a line with \"%s\""
+    ],
+    "has": [
+      "есть",
+      "has"
+    ],
+    "has_no": [
+      "нет",
+      "has no"
+    ],
+    "param": [
+      "параметр %s",
+      "parameter %s"
+    ],
+    "by_pattern": [
+      "строка по шаблону «%s»",
+      "a line matching \"%s\""
+    ],
+    "must_not_value": [
+      "Файл %s: %s — такого значения не должно быть",
+      "File %s: %s — this value must not be present"
+    ],
+    "must_not_lines": [
+      "Файл %s: строк по шаблону «%s» не должно быть",
+      "File %s: no lines may match \"%s\""
+    ],
+    "file_value": [
+      "Файл %s: %s %s",
+      "File %s: %s %s"
+    ],
+    "file_set": [
+      "Файл %s: %s задан",
+      "File %s: %s is set"
+    ],
+    "kernel": [
+      "Параметр ядра %s%s",
+      "Kernel parameter %s%s"
+    ],
+    "file_exists": [
+      "Файл %s существует",
+      "File %s exists"
+    ],
+    "file_absent": [
+      "Файл %s отсутствует",
+      "File %s is absent"
+    ],
+    "denied": [
+      "запрещено: %s",
+      "denied: %s"
+    ],
+    "allowed": [
+      "разрешено: %s",
+      "allowed: %s"
+    ],
+    "owner": [
+      "владелец UID %s",
+      "owner UID %s"
+    ],
+    "group": [
+      "группа GID %s",
+      "group GID %s"
+    ],
+    "file_attrs": [
+      "Файл %s: %s",
+      "File %s: %s"
+    ],
+    "pkg_absent": [
+      "Пакет %s не установлен",
+      "Package %s is not installed"
+    ],
+    "pkg_present": [
+      "Пакет %s установлен%s",
+      "Package %s is installed%s"
+    ],
+    "service": [
+      "Служба %s: %s%s",
+      "Service %s: %s%s"
+    ],
+    "port_closed": [
+      "Порт %s не прослушивается",
+      "Port %s is not listening"
+    ],
+    "port_open": [
+      "Порт %s прослушивается",
+      "Port %s is listening"
+    ],
+    "registry": [
+      "Реестр %s%s",
+      "Registry %s%s"
+    ],
+    "policy_set": [
+      "задана",
+      "is set"
+    ],
+    "must_not_exist": [
+      " — не должно существовать",
+      " — must not exist"
+    ],
+    "no_file": [
+      "OVAL-файл %s не найден",
+      "OVAL file %s not found"
+    ],
+    "no_def": [
+      "Определение не найдено в %s",
+      "Definition not found in %s"
+    ],
+    "no_tests": [
+      "Тесты определения не найдены",
+      "Definition tests not found"
+    ]
+  },
+  "ops": {
+    "equals": "=",
+    "not equal": "≠",
+    "greater than": ">",
+    "less than": "<",
+    "greater than or equal": "≥",
+    "less than or equal": "≤",
+    "case insensitive equals": "="
+  },
+  "permissions": {
+    "uread": [
+      "чтение владельцем",
+      "owner read"
+    ],
+    "uwrite": [
+      "запись владельцем",
+      "owner write"
+    ],
+    "uexec": [
+      "выполнение владельцем",
+      "owner execute"
+    ],
+    "gread": [
+      "чтение группой",
+      "group read"
+    ],
+    "gwrite": [
+      "запись группой",
+      "group write"
+    ],
+    "gexec": [
+      "выполнение группой",
+      "group execute"
+    ],
+    "oread": [
+      "чтение для прочих",
+      "read for others"
+    ],
+    "owrite": [
+      "запись для прочих",
+      "write for others"
+    ],
+    "oexec": [
+      "выполнение для прочих",
+      "execute for others"
+    ],
+    "suid": [
+      "бит SUID",
+      "SUID bit"
+    ],
+    "sgid": [
+      "бит SGID",
+      "SGID bit"
+    ],
+    "sticky": [
+      "sticky-бит",
+      "sticky bit"
+    ]
+  }
+}
