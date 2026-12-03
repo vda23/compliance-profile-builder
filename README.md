@@ -1,6 +1,6 @@
-# Compliance Profile Builder
+# Compliance Profile Builder 1.1.0
 
-Сервис для создания профилей соответствия в форматах **XCCDF 1.1** и **OVAL 5.11.2** для применения в продукте **Kaspersky Vulnerability Management**. Профиль собирается в браузере — пошаговым мастером, из каталога готовых проверок или автоматически по нормативному документу — и выгружается ZIP-архивом, который KVM импортирует без доработки.
+Сервис для создания профилей соответствия в форматах **XCCDF 1.1** и **OVAL 5.11.2** для применения в продукте **Kaspersky Vulnerability Management**. Профиль собирается в браузере — пошаговым мастером, из каталога готовых проверок или автоматически по нормативному документу — и выгружается ZIP-архивом, для импорта в Kaspersky Vulnerability Management.
 
 Руководство пользователя с иллюстрациями и примеры нормативных документов поставляются отдельными файлами.
 
@@ -10,8 +10,8 @@
 |---|---|
 | Форматы профиля | XCCDF 1.1, OVAL 5.11.2 |
 | Целевые ОС профилей | Linux: Astra Linux, РЕД ОС, Альт, SberLinux, Debian, Ubuntu; Windows 10, 11, Server 2016, 2019, 2022 |
-| ОС сервера | Astra Linux, РЕД ОС, Альт, SberLinux, Debian, Ubuntu |
-| Зависимости | Только стандартная библиотека Python 3.5+ |
+| ОС сервера | Linux AMD64 (x86-64) |
+| Сервер | Статический бинарный файл Go, встроенный браузерный редактор |
 | Каталог проверок | 87 технических проверок (73 для Linux, 14 для Windows) и 26 организационных мер |
 | База знаний | 74 темы требований, 730 формулировок на русском и английском, 17 нормативных документов |
 | Интерфейс | Русский и английский — включая каталог, базу знаний, описания правил и отчёты; светлая и тёмная тема |
@@ -38,7 +38,7 @@
 17. [Резервное копирование и перенос](#17-резервное-копирование-и-перенос)
 18. [REST API](#18-rest-api)
 19. [Устранение неполадок](#19-устранение-неполадок)
-20. [Ограничения версии 1.0](#20-ограничения-версии-10)
+20. [Ограничения версии 1.1.0](#20-ограничения-версии-110)
 21. [Состав архива](#21-состав-архива)
 
 ---
@@ -69,152 +69,52 @@
 
 ## 2. Системные требования
 
-### Программное обеспечение
-
-| Компонент | Требование |
-|---|---|
-| ОС сервера | Astra Linux SE 1.7 / 1.8, Astra Linux CE 2.12, РЕД ОС 8, Альт Сервер 10, SberLinux 8 / 9, Debian 11 и новее, Ubuntu 22.04 и новее. На других дистрибутивах Linux установка продолжится с предупреждением |
-| Python | 3.5 и новее, только стандартная библиотека — сторонние пакеты не нужны |
-| Служба | systemd (без него — ручной запуск, ключ `--no-service`) |
-| openssl | Для выпуска самоподписанного сертификата. Не нужен с ключами `--no-tls` или `--cert` + `--key` |
-| Браузер | Современный браузер; автотесты интерфейса выполняются в Chromium (Chrome, Edge, Яндекс Браузер) |
-
-Сервис не содержит бинарных модулей и совместим с режимом замкнутой программной среды Astra Linux SE: установщик определяет этот режим и сообщает, что подпись файлов не требуется.
-
-### Аппаратные ресурсы
-
-Замерено на установленном сервисе:
-
-| Показатель | Значение |
-|---|---|
-| Память процесса в покое | ≈ 23 МБ |
-| Память при разборе документа | ≈ 25 МБ |
-| Пять разборов документов одновременно | ≈ 26 МБ |
-| Разбор документа из 49 пунктов | ≈ 0,7 с на одном ядре |
-| Место на диске после установки | ≈ 1,5 МБ |
-| Один проект | 15–40 КБ |
-
-Рекомендуется: **1 ядро, от 512 МБ** памяти на систему целиком (запас — на загрузку крупных файлов: сервис принимает запросы до 50 МБ), **50–100 МБ** на диске с учётом проектов и журналов.
-
-### Сеть
-
-Один входящий порт: 8443 (HTTPS) или 8000 (HTTP) по умолчанию. Исходящих подключений сервис не устанавливает, доступ в интернет не нужен.
-
----
+Сервис работает на Linux x86-64, включая процессоры Intel и AMD. Используется базовый набор инструкций GOAMD64=v1. Файловой системе каталога данных нужна поддержка атомарного обмена каталогов через `renameat2(RENAME_EXCHANGE)`, например ext4 или XFS. Для установки пакета нужны Bash и GNU coreutils. Для HTTPS установщик использует OpenSSL, для службы — systemd. Go 1.27.4 нужен для сборки из исходников.
 
 ## 3. Установка
 
-### Установка из ZIP
-
-Предварительно необходимо скачать архив compliance-profile-builder-v1.0.0.zip из раздела Releases
+Скачайте установочный архив и `SHA256SUMS` со страницы релиза. Проверьте происхождение архива и его SHA-256.
 
 ```bash
-unzip compliance-profile-builder-v1.0.0.zip
-cd compliance-profile-builder
-sudo bash install.sh
+gh attestation verify compliance-profile-builder-1.1.0-linux-amd64.tar.gz --repo vda23/compliance-profile-builder
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xzf compliance-profile-builder-1.1.0-linux-amd64.tar.gz
+cd compliance-profile-builder-1.1.0-linux-amd64
+sudo ./install.sh
 ```
 
-Сервис откроется по адресу `https://<адрес сервера>:8443/`. Браузер предупредит о самоподписанном сертификате — подтвердите исключение или установите свой сертификат (ключи `--cert` и `--key`).
-
-### Что делает установщик
-
-1. **Проверяет ключи** — порт (число от 1 до 65535), наличие файлов сертификата и ключа, что `--cert` и `--key` указаны вместе. Проверка выполняется **до любых изменений в системе**: при ошибке установка не начинается.
-2. **Проверяет систему** — права root, ОС и архитектуру, наличие Python 3.5+, режим замкнутой программной среды.
-3. **Копирует файлы** в каталог установки (по умолчанию `/opt/compliance-profile-builder`), включая скрипты `install.sh` и `uninstall.sh` — удалить сервис можно без исходного архива.
-4. **Создаёт системного пользователя** `cpbuilder` без права входа в систему — служба работает от него, а не от root.
-5. **Готовит сертификат**: устанавливает ваш, оставляет ранее выпущенный при повторной установке или выпускает самоподписанный с именем сервера и его IP-адресами.
-6. **Создаёт службу** systemd `compliance-profile-builder` с ограничениями (`NoNewPrivileges`, `ProtectSystem`), запускает её и проверяет, что она поднялась.
-7. **Печатает сводку**: каталоги, сертификат, адреса для подключения с сервера и по сети, команду удаления.
-
-Все сообщения установщика и скрипта удаления выводятся **на русском и английском**.
-
-### Ключи установщика
-
-| Ключ | Назначение | По умолчанию |
-|---|---|---|
-| `--port <порт>` | Порт сервиса | 8443 для HTTPS, 8000 для HTTP |
-| `--cert <файл>` | Свой сертификат HTTPS в формате PEM; указывается вместе с `--key` | самоподписанный |
-| `--key <файл>` | Закрытый ключ к своему сертификату (PEM) | — |
-| `--no-tls` | Работать по HTTP вместо HTTPS — например, за обратным прокси | — |
-| `--host <адрес>` | Адрес прослушивания; `127.0.0.1` — только локальные подключения | `0.0.0.0` (доступен по сети) |
-| `--cn <имя>` | Имя (Common Name) в самоподписанном сертификате | имя сервера |
-| `--cert-days <дней>` | Срок действия самоподписанного сертификата | 825 |
-| `--install-dir <путь>` | Каталог установки | `/opt/compliance-profile-builder` |
-| `--user <имя>` | Системный пользователь службы | `cpbuilder` |
-| `--no-service` | Только разложить файлы, без службы systemd; команда ручного запуска будет напечатана | — |
-| `-h`, `--help` | Справка на русском и английском | — |
-
-### Примеры
-
-```bash
-# нестандартный порт
-sudo bash install.sh --port 9443
-
-# сертификат корпоративного центра сертификации на порту 443
-sudo bash install.sh --port 443 --cert /etc/ssl/cpb.crt --key /etc/ssl/cpb.key
-
-# HTTP на локальном адресе — за обратным прокси (см. раздел 16)
-sudo bash install.sh --no-tls --host 127.0.0.1 --port 8000
-
-# без systemd, в свой каталог
-sudo bash install.sh --no-service --install-dir /srv/cpb
-```
-
-TLS: принимаются только TLS 1.2 и новее.
-
----
-
-## 4. Обновление и удаление
-
-### Обновление
-
-Распакуйте архив новой версии и запустите установщик **с теми же ключами**, что при первой установке:
-
-```bash
-sudo bash install.sh --port 9443
-```
-
-Установщик заменяет только код сервиса и перезапускает службу. **Проекты, правки базы знаний и сертификат сохраняются.** Если ключи не повторить, служба будет пересоздана с параметрами по умолчанию (порт 8443, HTTPS).
-
-После обновления обновите страницу в браузере с очисткой кэша: Ctrl+Shift+R (macOS — ⌘+Shift+R). Если версии сервера и интерфейса расходятся, вверху страницы появится предупреждение с командой перезапуска службы.
-
-### Удаление
-
-```bash
-sudo bash /opt/compliance-profile-builder/uninstall.sh
-```
-
-Скрипт показывает, что будет удалено, и запрашивает подтверждение. Затем останавливает и отключает службу, удаляет её из systemd, удаляет каталог установки, останавливает процессы пользователя `cpbuilder` и удаляет пользователя и его группу.
+После установки откройте `https://127.0.0.1:8443/`. По умолчанию установщик создаёт пользователя `cpbuilder`, локальный сертификат и службу `compliance-profile-builder`. Для удалённого доступа настройте обратный прокси с аутентификацией. Если сервис должен принимать соединения напрямую в доверенной сети, укажите адрес через `--host` и ограничьте доступ к порту.
 
 | Ключ | Назначение |
 |---|---|
-| `--keep-data` | Сохранить проекты и правки базы знаний в резервной копии |
-| `--yes` | Не запрашивать подтверждение |
-| `--install-dir <путь>`, `--user <имя>` | Если при установке они менялись |
+| `--host`, `--port` | Интерфейс и порт. По умолчанию 127.0.0.1, HTTPS 8443 или HTTP 8000 |
+| `--cert`, `--key` | Сертификат и закрытый ключ организации в PEM |
+| `--cn`, `--cert-days` | Имя и срок действия создаваемого сертификата |
+| `--install-dir`, `--user` | Каталог установки и непривилегированная учётная запись |
+| `--no-tls`, `--no-service` | HTTP за прокси или ручной запуск без systemd |
 
----
+## 4. Обновление и удаление
+
+При переходе с 1.0.0 остановите старую службу. Сохраните копии каталога `data`, сертификатов и действующего unit-файла. Распакуйте новый пакет отдельно и запустите его установщик с прежними значениями `--install-dir`, `--user`, `--port` и нужным адресом `--host`. Проверить запись данных можно на копии одного проекта. Откройте его, измените метаданные, выполните проверку и выгрузите ZIP. Пользовательский слой базы знаний находится в `data/knowledge/user-knowledge.json`.
+
+Для отката остановите 1.1.0, установите сохранённый дистрибутив 1.0.0 и верните резервную копию данных, сертификаты и unit-файл. Службу запускайте после завершения копирования. Удаление командой `sudo ./uninstall.sh --keep-data` переносит каталог данных в соседний резервный каталог. Ключ `--purge-data` явно разрешает удаление данных.
 
 ## 5. Управление службой и данные
 
 ```bash
-systemctl status compliance-profile-builder      # состояние
-sudo systemctl restart compliance-profile-builder # перезапуск
-journalctl -u compliance-profile-builder -n 100   # журнал
-curl -k https://127.0.0.1:8443/api/version        # версия работающего сервера
+systemctl status compliance-profile-builder
+journalctl -u compliance-profile-builder
+sudo systemctl restart compliance-profile-builder
 ```
 
-| Путь (при установке по умолчанию) | Содержимое |
+| Путь относительно каталога установки | Содержимое |
 |---|---|
-| `/opt/compliance-profile-builder/backend/` | Сервер, каталог проверок, база знаний |
-| `/opt/compliance-profile-builder/frontend/` | Интерфейс |
-| `/opt/compliance-profile-builder/data/projects/` | **Проекты**: XCCDF, OVAL-файлы, отчёты о покрытии |
-| `/opt/compliance-profile-builder/data/knowledge/user-knowledge.json` | **Правки базы знаний** пользователей |
-| `/opt/compliance-profile-builder/certs/` | Сертификат и закрытый ключ HTTPS |
-| `/etc/systemd/system/compliance-profile-builder.service` | Описание службы |
+| `compliance-profile-builder` | Сервер, встроенные страницы и ресурсы редактора |
+| `data/projects/<id>/` | Файлы XCCDF, OVAL и отчёт черновика |
+| `data/knowledge/user-knowledge.json` | Пользовательские темы, синонимы и связи |
+| `certs/` | Сертификат и закрытый ключ |
 
-Каталог данных задаётся переменной окружения `CPB_DATA_DIR`; при установке она указывает на `data/` внутри каталога установки.
-
----
+Для запуска без установки укажите `./compliance-profile-builder --host 127.0.0.1 --port 8000 --data-dir ./data`. Для HTTPS добавьте `--cert` и `--key`. Переменная `CPB_DATA_DIR` задаёт каталог данных, если параметр командной строки отсутствует.
 
 ## 6. Интерфейс
 
@@ -601,9 +501,9 @@ sudo systemctl start compliance-profile-builder
 Пример — проверить и выгрузить проект из скрипта:
 
 ```bash
-curl -k https://127.0.0.1:8443/api/projects/my_profile/validate
-curl -k "https://127.0.0.1:8443/api/projects/my_profile/validate?lang=en"
-curl -k -o my_profile.zip https://127.0.0.1:8443/api/projects/my_profile/export
+curl --cacert /opt/compliance-profile-builder/certs/server.crt https://127.0.0.1:8443/api/projects/my_profile/validate
+curl --cacert /opt/compliance-profile-builder/certs/server.crt "https://127.0.0.1:8443/api/projects/my_profile/validate?lang=en"
+curl --cacert /opt/compliance-profile-builder/certs/server.crt -o my_profile.zip https://127.0.0.1:8443/api/projects/my_profile/export
 ```
 
 Ошибки возвращаются в виде `{"detail": "текст"}`: 400 — ошибка в данных, 404 — нет проекта или адреса, 413 — слишком большой запрос, 415 — неверный тип тела, 422 — неверная структура или типы полей.
@@ -629,7 +529,7 @@ curl -k -o my_profile.zip https://127.0.0.1:8443/api/projects/my_profile/export
 
 ---
 
-## 20. Ограничения версии 1.0
+## 20. Ограничения версии 1.1.0
 
 - Законы со структурой «статья — часть — пункт» (например, 152-ФЗ) разбираются неверно: части разных статей сливаются. Для технического профиля по персональным данным используйте приказ ФСТЭК №21.
 - Обозначения пунктов вида «ИАФ.1», «AC-7», «V-230221» и требования в таблицах не распознаются.
@@ -640,45 +540,10 @@ curl -k -o my_profile.zip https://127.0.0.1:8443/api/projects/my_profile/export
 
 ## 21. Состав архива
 
-```
-README.md               это описание
-install.sh              установка одной командой (служба systemd, сертификат, пользователь)
-uninstall.sh            удаление
-backend/app/            сервер и REST API, построители XCCDF и OVAL, валидатор,
-                        разбор документов, база знаний, каталог, отчёт о покрытии
-backend/catalog/        каталог проверок (JSON) и генераторы каталога (_make_*.py)
-backend/knowledge/      база знаний (JSON) и её генераторы
-frontend/               интерфейс: HTML, CSS, JavaScript, шрифт
-data/projects/          демонстрационные проекты для Windows и Astra Linux
-```
+Установочный архив содержит бинарный файл, сценарии установки и удаления, два примера, инструкции `README.md`, `AGENTS.md`, `SECURITY.md`, перечень компонентов `sbom.cdx.json`, уведомления правообладателей и контрольные суммы `MANIFEST.sha256`. Источники редактора находятся в `frontend/`, данные каталога и реестра OVAL — в `reference/` репозитория. Пересборка выполняется командой `make package`.
 
-Руководство пользователя (DOCX) и примеры нормативных документов поставляются отдельно.
-
-**Шрифт.** Фирменный шрифт `frontend/static/fonts/KasperskySans-Regular.ttf` подключается автоматически. Без него интерфейс работает с системным шрифтом. Шрифт — проприетарный актив правообладателя: распространяйте комплект только в рамках имеющейся у вас лицензии на его использование.
-
----
+Итоговый план тестирования и карта требований ГОСТ Р 56939-2024 приведены в [AGENTS.md](AGENTS.md). Границы доверия и порядок сообщения об уязвимости описаны в [SECURITY.md](SECURITY.md).
 
 ## English summary
 
-**Compliance Profile Builder 1.0** is a web service that builds **XCCDF 1.1 / OVAL 5.11.2** compliance profiles for Kaspersky Vulnerability Management. Pure Python 3.5+ standard library, offline installation, Russian and English interface.
-
-**Installation.** `sudo bash install.sh` — one command; all installer messages are in Russian and English. Options: `--port`, `--cert` + `--key` (your own PEM certificate), `--no-tls`, `--host`, `--cn`, `--cert-days`, `--install-dir`, `--user`, `--no-service`; see `bash install.sh --help`. Options are validated before any system change. Upgrade: rerun the installer with the same options — projects, knowledge base edits and the certificate are kept. Removal: `sudo bash /opt/compliance-profile-builder/uninstall.sh` (`--keep-data` keeps projects).
-
-**Requirements.** Astra Linux, RED OS, ALT, SberLinux, Debian or Ubuntu with systemd; 1 CPU core, 512 MB RAM for the whole system (the service itself uses about 25 MB), 50–100 MB of disk space; no internet access.
-
-**Features.**
-- **Ten-step wizard** in dependency order and a **constructor** with all sections at once; 18 OVAL check types for Linux and Windows.
-- **Catalog of 87 ready-made checks** (73 Linux, 14 Windows) added in one action, OS-aware defaults (DEB/RPM packages, GRUB paths), range checks, automatic rollback on failure; 26 organisational measures.
-- **Draft profiles from requirement documents** (DOCX, ODT, TXT, MD): multi-level, single-level and automatic numbering; per-clause topic, confidence and decision (keep, choose another check, organisational measure, exclude); one rule may cover several clauses.
-- **Coverage report** — a self-contained printable HTML page for the customer.
-- **Human-readable rule descriptions** and a **validator** with jump-to-element.
-- **Knowledge base**: 74 requirement topics, 730 phrasings in Russian and English, references to 17 documents (FSTEC orders 117, 21, 31, 239 and recommendations, GOST, CIS, NIST, ISO/IEC 27002, PCI DSS, BSI, DISA STIG); multi-document filtering (any / all), word search, phrase tester; an editor for phrasings, references, custom topics and synonyms; edits are stored separately and survive upgrades, with export and import.
-- **Deterministic, explainable recognition** — no AI or external services.
-- **Security**: same-origin checks for state-changing requests, strict Content Security Policy (no inline JavaScript), anti-framing headers, upload limits against ZIP bombs, XML entity protection, TLS 1.2+, atomic writes, serialized edits, unprivileged service user.
-- **REST API** with 56 endpoints used by the interface and available to scripts.
-
-**Language.** The interface switches between Russian and English completely: catalog checks, knowledge base topics, sections and documents, decisions and confidence on the review screen, rule descriptions, validator messages and the coverage report. The profile language is separate: a draft from an English document is created in English (`xml:lang="en-US"`), and catalog checks follow the benchmark language. API: `?lang=en` for rule summaries, validation and the coverage report.
-
-**Examples and guide.** Sample requirement documents (Windows and Linux, Russian and English) and the user guide (DOCX) are distributed separately.
-
-**Limitations.** Laws structured as article–part–item (e.g. 152-FZ), letter-style clause identifiers (ИАФ.1, AC-7, V-230221), requirements inside tables, PDF input and XCCDF 1.2 / SCAP DataStream import are not supported in 1.0. No per-user access control — restrict network access to the service.
+Compliance Profile Builder 1.1.0 builds XCCDF 1.1 and OVAL 5.11.2 profiles for Kaspersky Vulnerability Management. The Linux AMD64 server embeds the bilingual browser editor, catalogs and knowledge base. Projects and knowledge edits use the 1.0.0 storage formats. Download the Linux AMD64 installation archive, verify its provenance and SHA-256, unpack it and run `sudo ./install.sh`. The default endpoint is `https://127.0.0.1:8443/`. See `./install.sh --help` for TLS, service and network options.

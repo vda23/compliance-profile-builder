@@ -1,0 +1,108 @@
+name: Verify and release Linux AMD64
+on:
+  pull_request:
+  push:
+    branches: [main, release/1.1.0]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cpb-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.4'
+          cache: false
+      - name: Check sources, platform and data races
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          make check 2>&1 | tee dist/test-report.txt
+          go tool cover -func=dist/coverage.out >> dist/test-report.txt
+          make fuzz 2>&1 | tee -a dist/test-report.txt
+      - name: Inspect code and modules
+        run: |
+          set -euo pipefail
+          go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+          go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
+          gosec -fmt=json -out=dist/gosec.json ./...
+          govulncheck ./... | tee dist/govulncheck.txt
+      - name: Build twice and test the installation package
+        run: |
+          set -euo pipefail
+          make package
+          cp dist/SHA256SUMS "$RUNNER_TEMP/first-build.sha256"
+          make package
+          cmp "$RUNNER_TEMP/first-build.sha256" dist/SHA256SUMS
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libxml2-utils
+          schema_commit=6805afb574f6adfc92ff203b1a524e8fb5b52455
+          curl --fail --silent --show-error --location --retry 3 "https://codeload.github.com/OpenSCAP/openscap/tar.gz/$schema_commit" -o "$RUNNER_TEMP/openscap.tgz"
+          echo "0e16d20711787d5d440224bf717b4b5541975ec0f30fec3ad23c6e53d1dc98f4  $RUNNER_TEMP/openscap.tgz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/openscap.tgz" -C "$RUNNER_TEMP" --wildcards '*/schemas/*'
+          CPB_XSD_DIR="$RUNNER_TEMP/openscap-$schema_commit/schemas" bash tools/smoke-package.sh dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
+          tar -xzf dist/*-linux-amd64.tar.gz -C "$RUNNER_TEMP"
+          govulncheck -mode=binary "$RUNNER_TEMP/compliance-profile-builder-1.1.0-linux-amd64/compliance-profile-builder" | tee -a dist/govulncheck.txt
+      - name: Retain verified distribution and reports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linux-amd64
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/1.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: linux-amd64
+          path: dist
+      - name: Verify retained hashes
+        working-directory: dist
+        run: sha256sum -c SHA256SUMS
+      - id: provenance
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: |
+            dist/*-linux-amd64.tar.gz
+            dist/sbom.cdx.json
+      - name: Publish the tested commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          set -euo pipefail
+          cp "$BUNDLE" dist/provenance.jsonl
+          gh_cmd=(--repo "$GITHUB_REPOSITORY")
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.1.0" --silent 2>/dev/null; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.1.0" --jq '.sha')" = "$GITHUB_SHA"
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.1.0 -f sha="$GITHUB_SHA" --silent
+          fi
+          if gh release view v1.1.0 "${gh_cmd[@]}" >/dev/null 2>&1; then exit 0; fi
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          Сервер Compliance Profile Builder перенесён на Go для Linux AMD64. Сохранены браузерный редактор RU/EN, проекты XCCDF и OVAL, пользовательский словарь, импорт документов и экспорт профилей.
+
+          Установочный архив содержит статический бинарный файл. По умолчанию служба слушает 127.0.0.1:8443. Перед обновлением с 1.0.0 сохраните каталог данных, сертификаты и unit-файл. Порядок установки и отката приведён в README.md.
+
+          План тестирования, результаты проверки совместимости и карта требований ГОСТ Р 56939-2024 находятся в AGENTS.md. К выпуску приложены SBOM, SHA-256, протокол тестов, отчёты анализаторов и подтверждение происхождения сборки.
+          NOTES
+          gh release create v1.1.0 dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/SHA256SUMS dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt \
+            "${gh_cmd[@]}" --verify-tag --title 'Compliance Profile Builder 1.1.0' --notes-file "$RUNNER_TEMP/notes.md"

@@ -1,0 +1,5829 @@
+{
+  "families": {
+    "NIST SP 800-53 Rev. 5": 68,
+    "ФСТЭК, Рекомендации по ОС Linux (2022)": 21,
+    "CIS Controls v8": 32,
+    "ISO/IEC 27002:2022": 27,
+    "PCI DSS v4.0": 28,
+    "BSI IT-Grundschutz": 15,
+    "DISA STIG": 19,
+    "ФСТЭК, приказ №31 (АСУ ТП)": 38,
+    "CIS Benchmark": 31,
+    "NIST CSF 2.0": 11,
+    "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)": 11,
+    "ФСТЭК, приказ №21 (ПДн)": 34,
+    "ФСТЭК, приказ №239 (КИИ)": 28,
+    "ФСТЭК, приказ №117": 44,
+    "ГОСТ Р 57580.1-2017": 13,
+    "ГОСТ Р 59547-2021": 3,
+    "ФСТЭК, Рекомендации по регистрации событий (2026)": 7
+  },
+  "families_en": {
+    "NIST SP 800-53 Rev. 5": "NIST SP 800-53 Rev. 5",
+    "ФСТЭК, Рекомендации по ОС Linux (2022)": "FSTEC, Linux OS recommendations (2022)",
+    "CIS Controls v8": "CIS Controls v8",
+    "ISO/IEC 27002:2022": "ISO/IEC 27002:2022",
+    "PCI DSS v4.0": "PCI DSS v4.0",
+    "BSI IT-Grundschutz": "BSI IT-Grundschutz",
+    "DISA STIG": "DISA STIG",
+    "ФСТЭК, приказ №31 (АСУ ТП)": "FSTEC Order No. 31 (industrial control systems)",
+    "CIS Benchmark": "CIS Benchmark",
+    "NIST CSF 2.0": "NIST CSF 2.0",
+    "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)": "FSTEC, typical configuration errors (2026)",
+    "ФСТЭК, приказ №21 (ПДн)": "FSTEC Order No. 21 (personal data)",
+    "ФСТЭК, приказ №239 (КИИ)": "FSTEC Order No. 239 (critical infrastructure)",
+    "ФСТЭК, приказ №117": "FSTEC Order No. 117",
+    "ГОСТ Р 57580.1-2017": "GOST R 57580.1-2017",
+    "ГОСТ Р 59547-2021": "GOST R 59547-2021",
+    "ФСТЭК, Рекомендации по регистрации событий (2026)": "FSTEC, security event logging (2026)"
+  },
+  "themes_en": {
+    "Windows": "Windows",
+    "Виртуализация": "Virtualisation",
+    "Загрузка системы": "System boot",
+    "Защита носителей": "Media protection",
+    "Защита от вредоносного кода": "Malware protection",
+    "Конечные устройства": "Endpoints",
+    "Контейнеры": "Containers",
+    "Криптография": "Cryptography",
+    "Обнаружение вторжений": "Intrusion detection",
+    "Ограничение программной среды": "Software restriction",
+    "Организационные меры": "Organisational measures",
+    "Параметры загрузки ядра": "Kernel boot parameters",
+    "Параметры ядра": "Kernel parameters",
+    "Парольная политика": "Password policy",
+    "Повышение привилегий": "Privilege escalation",
+    "Права на файлы": "File permissions",
+    "Прикладные сервисы": "Application services",
+    "Регистрация событий": "Event logging",
+    "Сетевые параметры": "Network parameters",
+    "Сетевые службы": "Network services",
+    "Удалённый доступ": "Remote access",
+    "Управление доступом": "Access control",
+    "Файловые системы": "File systems",
+    "Целостность": "Integrity"
+  },
+  "concepts": [
+    {
+      "id": "access.ssh_root_login",
+      "title": "Запрет удалённого входа суперпользователя",
+      "title_en": "Remote superuser login disabled",
+      "themes": [
+        "Удалённый доступ",
+        "Управление доступом"
+      ],
+      "ru": [
+        "вход суперпользователя",
+        "permitrootlogin",
+        "удалённый вход root",
+        "прямой вход root",
+        "привилегированная учётная запись",
+        "отключение входа суперпользователя",
+        "аутентификация суперпользователя",
+        "суперпользователя при удалённом подключении"
+      ],
+      "en": [
+        "root login",
+        "remote root access",
+        "disable root login",
+        "direct root login",
+        "privileged account"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.1.2",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.1.2"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "SSH Server Configuration",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "SSH Server Configuration"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-6",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-6"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "5.4",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "5.4"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "PR.AA",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "PR.AA"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.2",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.2"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.2.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.2.2"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "SYS.1.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "SYS.1.3"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "SSH: PermitRootLogin",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "SSH: PermitRootLogin"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Привилегированный доступ по SSH",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Privileged access over SSH"
+        }
+      ],
+      "checks": [
+        "ssh.permit_root_login",
+        "ssh.x11_forwarding",
+        "fstec.2_1_2"
+      ],
+      "measures": []
+    },
+    {
+      "id": "access.ssh_empty_password",
+      "title": "Запрет аутентификации с пустым паролем",
+      "title_en": "Empty password authentication disabled",
+      "themes": [
+        "Удалённый доступ",
+        "Парольная политика"
+      ],
+      "ru": [
+        "пустой пароль",
+        "пустыми паролями",
+        "permitemptypasswords",
+        "без пароля"
+      ],
+      "en": [
+        "empty password",
+        "blank password",
+        "null password",
+        "empty passwords",
+        "permit empty"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.1.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.1.1"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "SSH Server Configuration",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "SSH Server Configuration"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.1",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.1"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИАФ.1",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИАФ.1"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Вход по паролю через SSH",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Password login over SSH"
+        }
+      ],
+      "checks": [
+        "ssh.permit_empty_passwords"
+      ],
+      "measures": [
+        "fstec.2_1_1"
+      ]
+    },
+    {
+      "id": "access.ssh_auth_attempts",
+      "title": "Ограничение числа попыток аутентификации",
+      "title_en": "Limited authentication attempts",
+      "themes": [
+        "Удалённый доступ",
+        "Управление доступом"
+      ],
+      "ru": [
+        "попыток аутентификации",
+        "maxauthtries",
+        "перебор паролей",
+        "попыток в рамках одного соединения"
+      ],
+      "en": [
+        "authentication attempts",
+        "maxauthtries",
+        "brute force",
+        "per connection"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "SSH Server Configuration",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "SSH Server Configuration"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-7"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "РД",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "РД"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.5",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.5"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.4",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.4"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "PR.AA",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "PR.AA"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД"
+        }
+      ],
+      "checks": [
+        "ssh.max_auth_tries"
+      ],
+      "measures": []
+    },
+    {
+      "id": "access.session_timeout",
+      "title": "Ограничение времени неактивной сессии",
+      "title_en": "Idle session time limit",
+      "themes": [
+        "Удалённый доступ",
+        "Управление доступом"
+      ],
+      "ru": [
+        "время неактивности",
+        "таймаут сессии",
+        "clientaliveinterval",
+        "завершение сеанса",
+        "блокировка сеанса",
+        "бездействие",
+        "неактивный сеанс",
+        "неактивного сеанса",
+        "сеанс пользователя блокируется"
+      ],
+      "en": [
+        "session timeout",
+        "idle timeout",
+        "clientaliveinterval",
+        "session termination",
+        "inactivity",
+        "inactivity limit",
+        "machine inactivity"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-11",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-11"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "РД",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "РД"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.5",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.5"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.2.8",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.2.8"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-12",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-12"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД"
+        }
+      ],
+      "checks": [
+        "ext.ssh_client_alive",
+        "ext.shell_tmout",
+        "ext.win_inactivity"
+      ],
+      "measures": []
+    },
+    {
+      "id": "privilege.su_restriction",
+      "title": "Ограничение доступа к команде su",
+      "title_en": "Restricted access to the su command",
+      "themes": [
+        "Повышение привилегий",
+        "Управление доступом"
+      ],
+      "ru": [
+        "команде su",
+        "pam_wheel",
+        "группы wheel",
+        "ограничение доступа к su"
+      ],
+      "en": [
+        "su command",
+        "pam_wheel",
+        "wheel group",
+        "restrict su"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.2.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.2.1"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Restrict su",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Restrict su"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-6",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-6"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.2",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.2"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.4"
+        }
+      ],
+      "checks": [
+        "fstec.2_2_1"
+      ],
+      "measures": []
+    },
+    {
+      "id": "privilege.sudo_review",
+      "title": "Пересмотр прав на использование sudo",
+      "title_en": "Review of sudo rights",
+      "themes": [
+        "Повышение привилегий",
+        "Организационные меры"
+      ],
+      "ru": [
+        "sudoers",
+        "команду sudo",
+        "список пользователей sudo",
+        "пересмотр прав",
+        "разрешённых команд",
+        "ролевая модель"
+      ],
+      "en": [
+        "sudoers",
+        "sudo privileges",
+        "least privilege",
+        "privilege review",
+        "authorized commands"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.2.2",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.2.2"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.2",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.2"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-6(7)",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-6(7)"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "6.8",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "6.8"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "7.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "7.2"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.4"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "fstec.2_2_2",
+        "fstec.2_3_4"
+      ]
+    },
+    {
+      "id": "privilege.suid_audit",
+      "title": "Контроль SUID/SGID-приложений",
+      "title_en": "Control of SUID/SGID applications",
+      "themes": [
+        "Повышение привилегий",
+        "Права на файлы"
+      ],
+      "ru": [
+        "suid",
+        "sgid",
+        "suid/sgid",
+        "битов suid",
+        "белый список приложений"
+      ],
+      "en": [
+        "suid",
+        "sgid",
+        "setuid",
+        "setgid",
+        "privilege escalation binaries"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.9",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.9"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Audit SUID executables",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Audit SUID executables"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-7"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "4.1",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "4.1"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "SYS.1.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "SYS.1.3"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "fstec.2_3_9"
+      ]
+    },
+    {
+      "id": "password.length",
+      "title": "Минимальная длина пароля",
+      "title_en": "Minimum password length",
+      "themes": [
+        "Парольная политика"
+      ],
+      "ru": [
+        "длина пароля",
+        "минимальная длина",
+        "minlen",
+        "длиной не менее",
+        "количество символов пароля",
+        "управление средствами аутентификации",
+        "управлению средствами аутентификации"
+      ],
+      "en": [
+        "password length",
+        "minimum length",
+        "minlen",
+        "minimum password length",
+        "passwords must be at least",
+        "password minimum length"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "РД.1",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "РД.1"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Password Policy",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Password Policy"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.6",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.6"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "5.2",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "5.2"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "5.17",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "5.17"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "PR.AA",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "PR.AA"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "ORP.4",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "ORP.4"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИАФ.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИАФ.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Слабые пароли",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Weak passwords"
+        }
+      ],
+      "checks": [
+        "password.minlen",
+        "ext.win_password_length"
+      ],
+      "measures": []
+    },
+    {
+      "id": "password.complexity",
+      "title": "Сложность пароля",
+      "title_en": "Password complexity",
+      "themes": [
+        "Парольная политика"
+      ],
+      "ru": [
+        "сложность пароля",
+        "алфавит пароля",
+        "dcredit",
+        "ucredit",
+        "символов разных регистров",
+        "цифр и специальных символов",
+        "классов символов",
+        "трёх классов",
+        "прописные",
+        "строчные",
+        "заглавные",
+        "специальные символы",
+        "спецсимволы",
+        "буквы и цифры",
+        "minclass"
+      ],
+      "en": [
+        "password complexity",
+        "character classes",
+        "dcredit",
+        "ucredit",
+        "special characters"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5(1)",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5(1)"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.6",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.6"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "5.17",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "5.17"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИАФ.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИАФ.4"
+        }
+      ],
+      "checks": [
+        "ext.password_minclass"
+      ],
+      "measures": []
+    },
+    {
+      "id": "password.max_age",
+      "title": "Максимальный срок действия пароля",
+      "title_en": "Maximum password age",
+      "themes": [
+        "Парольная политика"
+      ],
+      "ru": [
+        "срок действия пароля",
+        "pass_max_days",
+        "периодическая смена",
+        "смены пароля не реже"
+      ],
+      "en": [
+        "password expiration",
+        "pass_max_days",
+        "maximum password age",
+        "password rotation"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "РД.1",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "РД.1"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.9",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.9"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИАФ.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИАФ.4"
+        }
+      ],
+      "checks": [
+        "password.max_days"
+      ],
+      "measures": []
+    },
+    {
+      "id": "password.min_age",
+      "title": "Минимальный интервал смены пароля",
+      "title_en": "Minimum password change interval",
+      "themes": [
+        "Парольная политика"
+      ],
+      "ru": [
+        "pass_min_days",
+        "минимальный срок",
+        "интервал между сменами"
+      ],
+      "en": [
+        "pass_min_days",
+        "minimum password age"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "Password Policy",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Password Policy"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "5.17",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "5.17"
+        }
+      ],
+      "checks": [
+        "password.min_days"
+      ],
+      "measures": []
+    },
+    {
+      "id": "password.history",
+      "title": "История паролей",
+      "title_en": "Password history",
+      "themes": [
+        "Парольная политика"
+      ],
+      "ru": [
+        "история паролей",
+        "повторное использование пароля",
+        "ранее использованных паролей",
+        "password_hist_len",
+        "remember"
+      ],
+      "en": [
+        "password history",
+        "password reuse",
+        "remember previous passwords"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5(1)",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5(1)"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.7",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.7"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "5.17",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "5.17"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИАФ.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИАФ.4"
+        }
+      ],
+      "checks": [
+        "password.history",
+        "ext.win_password_history"
+      ],
+      "measures": []
+    },
+    {
+      "id": "files.passwd_group_perms",
+      "title": "Права доступа к перечням пользователей и групп",
+      "title_en": "Permissions on user and group lists",
+      "themes": [
+        "Права на файлы",
+        "Управление доступом"
+      ],
+      "ru": [
+        "/etc/passwd",
+        "/etc/group",
+        "перечнями пользовательских идентификаторов",
+        "файлам настройки пользователей",
+        "списка групп"
+      ],
+      "en": [
+        "/etc/passwd",
+        "/etc/group",
+        "user account files",
+        "group file permissions"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.1"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "System File Permissions",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "System File Permissions"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-3",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-3"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "3.3",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "3.3"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Права доступа к файлам",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "File permissions"
+        }
+      ],
+      "checks": [
+        "file.passwd_owner",
+        "fstec.2_3_1a",
+        "fstec.2_3_1b"
+      ],
+      "measures": []
+    },
+    {
+      "id": "files.shadow_perms",
+      "title": "Защита хранилища хешей паролей",
+      "title_en": "Protection of the password hash store",
+      "themes": [
+        "Права на файлы",
+        "Парольная политика"
+      ],
+      "ru": [
+        "/etc/shadow",
+        "хешей паролей",
+        "хранилищам хешей",
+        "go-rwx"
+      ],
+      "en": [
+        "/etc/shadow",
+        "password hashes",
+        "shadow file permissions"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.1"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "System File Permissions",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "System File Permissions"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.2"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Хранение учётных данных",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Credential storage"
+        }
+      ],
+      "checks": [
+        "file.shadow_not_world_readable",
+        "fstec.2_3_1c"
+      ],
+      "measures": []
+    },
+    {
+      "id": "files.cron_perms",
+      "title": "Права доступа к заданиям планировщика",
+      "title_en": "Permissions on scheduler jobs",
+      "themes": [
+        "Права на файлы"
+      ],
+      "ru": [
+        "cron",
+        "crontab",
+        "планировщика задач",
+        "cron.d",
+        "cron.daily",
+        "файлам заданий"
+      ],
+      "en": [
+        "cron",
+        "crontab",
+        "scheduled tasks",
+        "cron.d",
+        "job files"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.6",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.6"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Configure cron",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Configure cron"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-6",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-6"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "SYS.1.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "SYS.1.3"
+        }
+      ],
+      "checks": [
+        "file.crontab_owner",
+        "fstec.2_3_6",
+        "ext.cron_allow"
+      ],
+      "measures": [
+        "fstec.2_3_3",
+        "fstec.2_3_7"
+      ]
+    },
+    {
+      "id": "files.home_dir_perms",
+      "title": "Права доступа к домашним каталогам",
+      "title_en": "Permissions on home directories",
+      "themes": [
+        "Права на файлы"
+      ],
+      "ru": [
+        "домашних директорий",
+        "домашним директориям",
+        "домашние каталоги",
+        "bash_history",
+        "bashrc",
+        ".profile",
+        "rhosts"
+      ],
+      "en": [
+        "home directories",
+        "home directory permissions",
+        "dot files",
+        "bash_history"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.10",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.10"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "User Home Directories",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "User Home Directories"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-3",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-3"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "3.3",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "3.3"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "fstec.2_3_10",
+        "fstec.2_3_11"
+      ]
+    },
+    {
+      "id": "files.system_binaries",
+      "title": "Права доступа к исполняемым файлам и библиотекам",
+      "title_en": "Permissions on executables and libraries",
+      "themes": [
+        "Права на файлы"
+      ],
+      "ru": [
+        "исполняемым файлам",
+        "библиотекам",
+        "модулям ядра",
+        "системным библиотекам",
+        "utilities"
+      ],
+      "en": [
+        "system binaries",
+        "libraries",
+        "kernel modules",
+        "executable permissions"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.8",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.8"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-5"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.19",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.19"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "fstec.2_3_8",
+        "fstec.2_3_2"
+      ]
+    },
+    {
+      "id": "files.startup_scripts",
+      "title": "Права доступа к стартовым скриптам",
+      "title_en": "Permissions on startup scripts",
+      "themes": [
+        "Права на файлы"
+      ],
+      "ru": [
+        "стартовым скриптам",
+        "rc#.d",
+        ".service",
+        "автозапуска"
+      ],
+      "en": [
+        "startup scripts",
+        "init scripts",
+        "service files",
+        "boot scripts"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.3.5",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.3.5"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-5"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "fstec.2_3_5"
+      ]
+    },
+    {
+      "id": "kernel.dmesg_restrict",
+      "title": "Ограничение доступа к журналу ядра",
+      "title_en": "Restricted access to the kernel log",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "журналу ядра",
+        "dmesg",
+        "kernel.dmesg_restrict",
+        "cap_syslog"
+      ],
+      "en": [
+        "kernel log",
+        "dmesg",
+        "kernel.dmesg_restrict"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.4.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.4.1"
+        }
+      ],
+      "checks": [
+        "fstec.2_4_1"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.kptr_restrict",
+      "title": "Скрытие адресов ядра",
+      "title_en": "Kernel address hiding",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "ядерные адреса",
+        "kernel.kptr_restrict",
+        "адреса в /proc",
+        "заменить адреса"
+      ],
+      "en": [
+        "kernel pointers",
+        "kptr_restrict",
+        "kernel address exposure"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.4.2",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.4.2"
+        }
+      ],
+      "checks": [
+        "fstec.2_4_2"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.aslr",
+      "title": "Рандомизация адресного пространства",
+      "title_en": "Address space layout randomisation",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "рандомизация адресного пространства",
+        "randomize_va_space",
+        "переполнение буфера",
+        "aslr"
+      ],
+      "en": [
+        "address space layout randomization",
+        "aslr",
+        "randomize_va_space",
+        "buffer overflow"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.5.11",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.5.11"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Kernel Parameters",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Kernel Parameters"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SI-16",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SI-16"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "kernel.randomize_va_space",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "kernel.randomize_va_space"
+        }
+      ],
+      "checks": [
+        "sysctl.aslr",
+        "fstec.2_5_11"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.ptrace_scope",
+      "title": "Ограничение отладочного интерфейса ptrace",
+      "title_en": "Restricted ptrace debugging interface",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "ptrace",
+        "подключение к другим процессам",
+        "yama"
+      ],
+      "en": [
+        "ptrace",
+        "process tracing",
+        "yama",
+        "debugging interface"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.6.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.6.1"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-39",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-39"
+        }
+      ],
+      "checks": [
+        "fstec.2_6_1"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.bpf_restrict",
+      "title": "Ограничение подсистемы eBPF",
+      "title_en": "Restricted eBPF subsystem",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "bpf",
+        "ebpf",
+        "unprivileged_bpf",
+        "bpf_jit_harden"
+      ],
+      "en": [
+        "bpf",
+        "ebpf",
+        "unprivileged bpf",
+        "jit hardening"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.4.8",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.4.8"
+        }
+      ],
+      "checks": [
+        "fstec.2_4_8",
+        "fstec.2_5_6"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.user_namespaces",
+      "title": "Ограничение user namespaces",
+      "title_en": "Restricted user namespaces",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "user namespaces",
+        "max_user_namespaces",
+        "пространства имён"
+      ],
+      "en": [
+        "user namespaces",
+        "unprivileged user namespaces"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.5.5",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.5.5"
+        }
+      ],
+      "checks": [
+        "fstec.2_5_5"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.fs_protections",
+      "title": "Защита от подмены ссылок и файлов",
+      "title_en": "Protection against link and file substitution",
+      "themes": [
+        "Параметры ядра",
+        "Файловые системы"
+      ],
+      "ru": [
+        "символическим ссылкам",
+        "жёсткими ссылками",
+        "symlinks",
+        "hardlinks",
+        "protected_fifos",
+        "protected_regular",
+        "непреднамеренной записи"
+      ],
+      "en": [
+        "symlink protection",
+        "hardlink protection",
+        "protected fifos",
+        "protected regular"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.6.2",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.6.2"
+        }
+      ],
+      "checks": [
+        "fstec.2_6_2",
+        "fstec.2_6_3",
+        "fstec.2_6_4",
+        "fstec.2_6_5"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.core_dump",
+      "title": "Ограничение создания дампов памяти",
+      "title_en": "Restricted core dumps",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "core dump",
+        "suid_dumpable",
+        "дамп памяти"
+      ],
+      "en": [
+        "core dump",
+        "suid_dumpable",
+        "memory dump"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.6.6",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.6.6"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-28",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-28"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "fs.suid_dumpable",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "fs.suid_dumpable"
+        }
+      ],
+      "checks": [
+        "fstec.2_6_6"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.boot_hardening",
+      "title": "Параметры усиления при загрузке ядра",
+      "title_en": "Kernel boot hardening parameters",
+      "themes": [
+        "Параметры загрузки ядра"
+      ],
+      "ru": [
+        "опции загрузки ядра",
+        "параметры загрузки",
+        "cmdline",
+        "init_on_alloc",
+        "slab_nomerge",
+        "iommu",
+        "mitigations",
+        "vsyscall",
+        "tsx",
+        "randomize_kstack"
+      ],
+      "en": [
+        "kernel boot parameters",
+        "cmdline",
+        "init_on_alloc",
+        "slab_nomerge",
+        "iommu",
+        "mitigations",
+        "vsyscall",
+        "tsx"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.4.3",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.4.3"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SI-16",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SI-16"
+        }
+      ],
+      "checks": [
+        "fstec.2_4_3",
+        "fstec.2_4_4",
+        "fstec.2_4_5a",
+        "fstec.2_4_5b",
+        "fstec.2_4_5c",
+        "fstec.2_4_6",
+        "fstec.2_4_7",
+        "fstec.2_5_9"
+      ],
+      "measures": []
+    },
+    {
+      "id": "kernel.attack_surface",
+      "title": "Уменьшение периметра атаки ядра",
+      "title_en": "Reduced kernel attack surface",
+      "themes": [
+        "Параметры ядра"
+      ],
+      "ru": [
+        "периметр атаки",
+        "kexec_load",
+        "debugfs",
+        "perf_event_paranoid",
+        "userfaultfd",
+        "ldisc_autoload",
+        "mmap_min_addr"
+      ],
+      "en": [
+        "attack surface",
+        "kexec",
+        "debugfs",
+        "perf_event_paranoid",
+        "userfaultfd",
+        "mmap_min_addr"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по ОС Linux (2022)",
+          "ref": "2.5.1",
+          "verify": false,
+          "family_en": "FSTEC, Linux OS recommendations (2022)",
+          "ref_en": "2.5.1"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-7"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "4.8",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "4.8"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Неиспользуемые службы и компоненты",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Unused services and components"
+        }
+      ],
+      "checks": [
+        "fstec.2_5_1",
+        "fstec.2_5_2",
+        "fstec.2_5_3",
+        "fstec.2_5_4",
+        "fstec.2_5_7",
+        "fstec.2_5_8",
+        "fstec.2_5_10"
+      ],
+      "measures": []
+    },
+    {
+      "id": "network.ip_forward",
+      "title": "Запрет транзитной передачи пакетов",
+      "title_en": "Transit packet forwarding disabled",
+      "themes": [
+        "Сетевые параметры"
+      ],
+      "ru": [
+        "переадресация",
+        "ip_forward",
+        "маршрутизация пакетов",
+        "транзитный трафик",
+        "пересылку ip-пакетов",
+        "пересылка ip-пакетов",
+        "пересылку пакетов между интерфейсами"
+      ],
+      "en": [
+        "ip forwarding",
+        "packet forwarding",
+        "routing"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "Network Parameters",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Network Parameters"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита каналов передачи данных и сетевого взаимодействия",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Protection of data channels and network communication"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Сегментация и межсетевое экранирование",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Segmentation and firewalling"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "12.2",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "12.2"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-7"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ЗИС"
+        }
+      ],
+      "checks": [
+        "sysctl.ip_forward"
+      ],
+      "measures": []
+    },
+    {
+      "id": "network.icmp_redirects",
+      "title": "Запрет ICMP-перенаправлений",
+      "title_en": "ICMP redirects disabled",
+      "themes": [
+        "Сетевые параметры"
+      ],
+      "ru": [
+        "icmp",
+        "перенаправлений",
+        "accept_redirects",
+        "send_redirects"
+      ],
+      "en": [
+        "icmp redirects",
+        "accept_redirects",
+        "send_redirects"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "Network Parameters",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Network Parameters"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-7"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "net.ipv4.conf.all.accept_redirects",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "net.ipv4.conf.all.accept_redirects"
+        }
+      ],
+      "checks": [
+        "sysctl.accept_redirects",
+        "sysctl.send_redirects"
+      ],
+      "measures": []
+    },
+    {
+      "id": "network.spoof_protection",
+      "title": "Защита от подмены адреса источника",
+      "title_en": "Source address spoofing protection",
+      "themes": [
+        "Сетевые параметры"
+      ],
+      "ru": [
+        "подмена адреса",
+        "rp_filter",
+        "обратного пути",
+        "spoofing"
+      ],
+      "en": [
+        "source address spoofing",
+        "reverse path filter",
+        "rp_filter"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "Network Parameters",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Network Parameters"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-7"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "12.2",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "12.2"
+        }
+      ],
+      "checks": [
+        "sysctl.rp_filter"
+      ],
+      "measures": []
+    },
+    {
+      "id": "network.insecure_services",
+      "title": "Запрет незащищённых сетевых служб",
+      "title_en": "Insecure network services disabled",
+      "themes": [
+        "Сетевые службы"
+      ],
+      "ru": [
+        "telnet",
+        "ftp",
+        "rsh",
+        "открытых портов",
+        "незащищённый протокол",
+        "открытом виде"
+      ],
+      "en": [
+        "telnet",
+        "ftp",
+        "rsh",
+        "insecure services",
+        "cleartext protocol",
+        "unencrypted"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "Special Purpose Services",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Special Purpose Services"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита каналов передачи данных и сетевого взаимодействия",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Protection of data channels and network communication"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "4.2.1",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "4.2.1"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-7"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.21",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.21"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "4.8",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "4.8"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "SYS.1.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "SYS.1.3"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Открытые неиспользуемые порты",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Open unused ports"
+        }
+      ],
+      "checks": [
+        "net.telnet_port_closed"
+      ],
+      "measures": []
+    },
+    {
+      "id": "audit.subsystem_installed",
+      "title": "Наличие подсистемы аудита",
+      "title_en": "Audit subsystem installed",
+      "themes": [
+        "Регистрация событий"
+      ],
+      "ru": [
+        "подсистема аудита",
+        "auditd",
+        "регистрация событий",
+        "журналирование событий",
+        "аудит безопасности",
+        "аудиту безопасности",
+        "аудит входа",
+        "аудит входа в систему"
+      ],
+      "en": [
+        "audit subsystem",
+        "auditd",
+        "audit daemon",
+        "event logging",
+        "audit logon",
+        "logon events"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "МАС",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "МАС"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Configure System Accounting",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Configure System Accounting"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-2",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-2"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АУД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АУД"
+        },
+        {
+          "family": "ГОСТ Р 59547-2021",
+          "ref": "разделы 4–5",
+          "verify": true,
+          "family_en": "GOST R 59547-2021",
+          "ref_en": "sections 4–5"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "8.2",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "8.2"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.15",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.15"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "10.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "10.2"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "DE.CM",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "DE.CM"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "OPS.1.1.5",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "OPS.1.1.5"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "audit.package_installed",
+        "ext.win_audit_logon"
+      ],
+      "measures": []
+    },
+    {
+      "id": "audit.service_running",
+      "title": "Работа подсистемы аудита",
+      "title_en": "Audit subsystem operation",
+      "themes": [
+        "Регистрация событий"
+      ],
+      "ru": [
+        "служба аудита",
+        "запущена",
+        "активна",
+        "auditd.service"
+      ],
+      "en": [
+        "audit service",
+        "auditd enabled",
+        "service running",
+        "auditd service",
+        "service is enabled and active"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-12",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-12"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АУД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АУД"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "8.2",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "8.2"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "10.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "10.2"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "audit.service_active"
+      ],
+      "measures": []
+    },
+    {
+      "id": "audit.log_protection",
+      "title": "Защита журналов от изменения",
+      "title_en": "Log tampering protection",
+      "themes": [
+        "Регистрация событий"
+      ],
+      "ru": [
+        "защита журналов",
+        "изменение журналов",
+        "целостность журналов",
+        "хранение журналов",
+        "защита информации о событиях",
+        "защиту информации о событиях",
+        "журналу аудита",
+        "доступ к журналу аудита"
+      ],
+      "en": [
+        "log protection",
+        "log integrity",
+        "audit log retention"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-9",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-9"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.15",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.15"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АУД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АУД"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "10.3",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "10.3"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "8.3",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "8.3"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-11",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-11"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.6",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.6"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "ext.audit_log_perms"
+      ],
+      "measures": []
+    },
+    {
+      "id": "fs.mount_options",
+      "title": "Параметры монтирования разделов",
+      "title_en": "Partition mount options",
+      "themes": [
+        "Файловые системы"
+      ],
+      "ru": [
+        "параметры монтирования",
+        "nodev",
+        "nosuid",
+        "noexec",
+        "/tmp",
+        "разделов"
+      ],
+      "en": [
+        "mount options",
+        "nodev",
+        "nosuid",
+        "noexec",
+        "partition"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "Filesystem Configuration",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Filesystem Configuration"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-6",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-6"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "/tmp nodev,nosuid,noexec",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "/tmp nodev,nosuid,noexec"
+        }
+      ],
+      "checks": [
+        "mount.tmp_nodev"
+      ],
+      "measures": []
+    },
+    {
+      "id": "org.access_procedure",
+      "title": "Порядок управления доступом",
+      "title_en": "Access management procedure",
+      "themes": [
+        "Организационные меры"
+      ],
+      "ru": [
+        "порядок предоставления",
+        "пересмотр прав доступа",
+        "матрица доступа",
+        "ответственные",
+        "регламент"
+      ],
+      "en": [
+        "access control procedure",
+        "access review",
+        "authorization process"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "5.15",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "5.15"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-1",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-1"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "6.1",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "6.1"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "PR.AA",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "PR.AA"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "ORP.4",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "ORP.4"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.0",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.0"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "org.access_control_procedure"
+      ]
+    },
+    {
+      "id": "org.awareness",
+      "title": "Обучение и информирование персонала",
+      "title_en": "Staff training and awareness",
+      "themes": [
+        "Организационные меры"
+      ],
+      "ru": [
+        "обучение",
+        "инструктаж",
+        "осведомлённость",
+        "информирование персонала"
+      ],
+      "en": [
+        "security awareness",
+        "training",
+        "personnel briefing"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Мероприятия: повышение осведомлённости персонала",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Measures: staff security awareness"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "6.3",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "6.3"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AT-2",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AT-2"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ОПО",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ОПО"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "14",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "14"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "PR.AT",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "PR.AT"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "12.6",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "12.6"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "ORP.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "ORP.3"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "org.security_awareness"
+      ]
+    },
+    {
+      "id": "org.backup",
+      "title": "Резервное копирование",
+      "title_en": "Backup",
+      "themes": [
+        "Организационные меры"
+      ],
+      "ru": [
+        "резервное копирование",
+        "резервных копий",
+        "восстановление данных"
+      ],
+      "en": [
+        "backup",
+        "data recovery",
+        "restore"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Мероприятия: обеспечение доступности и резервирование",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Measures: availability and backup"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.13",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.13"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ОДТ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ОДТ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ОДТ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ОДТ"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "11",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "11"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CP-9",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CP-9"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "PR.DS",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "PR.DS"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "CON.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "CON.3"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ОДТ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ОДТ"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_backup"
+      ]
+    },
+    {
+      "id": "org.vulnerability_management",
+      "title": "Управление уязвимостями и обновлениями",
+      "title_en": "Vulnerability and update management",
+      "themes": [
+        "Организационные меры"
+      ],
+      "ru": [
+        "управление уязвимостями",
+        "обновления безопасности",
+        "устранение уязвимостей",
+        "патчи",
+        "анализ уязвимостей",
+        "уязвимостей и их устранение"
+      ],
+      "en": [
+        "vulnerability management",
+        "patch management",
+        "security updates"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Мероприятия: управление уязвимостями",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Measures: vulnerability management"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "RA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "RA-5"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "6.3",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "6.3"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "АНЗ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "АНЗ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АУД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АУД"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "7",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "7"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "ID.RA",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "ID.RA"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.8",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.8"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "OPS.1.1.3",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "OPS.1.1.3"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.2",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.2"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_vuln_mgmt"
+      ]
+    },
+    {
+      "id": "accounts.lockout",
+      "title": "Блокировка учётной записи после неудачных попыток входа",
+      "title_en": "Account lockout after failed logon attempts",
+      "themes": [
+        "Управление доступом",
+        "Парольная политика"
+      ],
+      "ru": [
+        "блокировка учётной записи",
+        "неудачных попыток входа",
+        "неуспешных попыток входа",
+        "превышении числа попыток",
+        "faillock",
+        "pam_faillock",
+        "временная блокировка",
+        "подбор пароля"
+      ],
+      "en": [
+        "account lockout",
+        "failed login attempts",
+        "faillock",
+        "lockout threshold",
+        "unsuccessful logon attempts"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "РД",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "РД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-7"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.4",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.4"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "6.2",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "6.2"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.5",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.5"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "ORP.4",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "ORP.4"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД"
+        }
+      ],
+      "checks": [
+        "ext.accounts_lockout",
+        "ext.win_lockout"
+      ],
+      "measures": []
+    },
+    {
+      "id": "accounts.inactive",
+      "title": "Блокировка неактивных учётных записей",
+      "title_en": "Locking of inactive accounts",
+      "themes": [
+        "Управление доступом"
+      ],
+      "ru": [
+        "неактивные учётные записи",
+        "неиспользуемые учётные записи",
+        "блокировка неиспользуемых",
+        "учётные записи уволенных",
+        "inactive",
+        "срок неактивности"
+      ],
+      "en": [
+        "inactive accounts",
+        "dormant accounts",
+        "unused accounts",
+        "account inactivity"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "УЗП",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "УЗП"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-2",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-2"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.2.6",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.2.6"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "5.3",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "5.3"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "5.18",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "5.18"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.1",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.1"
+        }
+      ],
+      "checks": [
+        "ext.accounts_inactive"
+      ],
+      "measures": []
+    },
+    {
+      "id": "accounts.uid0",
+      "title": "Единственная учётная запись с правами суперпользователя",
+      "title_en": "Only one account with superuser rights",
+      "themes": [
+        "Управление доступом",
+        "Повышение привилегий"
+      ],
+      "ru": [
+        "uid 0",
+        "uid=0",
+        "идентификатором 0",
+        "несколько суперпользователей",
+        "только root"
+      ],
+      "en": [
+        "uid 0",
+        "only root has uid 0",
+        "duplicate root accounts",
+        "superuser accounts"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-6",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-6"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "User and Group Settings",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "User and Group Settings"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "UID 0",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "UID 0"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.1",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.1"
+        }
+      ],
+      "checks": [
+        "ext.accounts_uid0"
+      ],
+      "measures": []
+    },
+    {
+      "id": "accounts.password_hashing",
+      "title": "Стойкий алгоритм хеширования паролей",
+      "title_en": "Strong password hashing algorithm",
+      "themes": [
+        "Парольная политика"
+      ],
+      "ru": [
+        "хеширования паролей",
+        "алгоритм хеширования",
+        "sha512",
+        "yescrypt",
+        "encrypt_method",
+        "хранение паролей в защищённом виде",
+        "свёртки паролей",
+        "sha-512",
+        "в виде хеш-значений",
+        "хеш-значений, вычисленных"
+      ],
+      "en": [
+        "password hashing",
+        "hashing algorithm",
+        "sha512",
+        "yescrypt",
+        "encrypt_method",
+        "stored passwords"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "8.3.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "8.3.2"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.24",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.24"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Password Policy",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Password Policy"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИАФ.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИАФ.4"
+        }
+      ],
+      "checks": [
+        "ext.password_hashing"
+      ],
+      "measures": []
+    },
+    {
+      "id": "accounts.umask",
+      "title": "Права по умолчанию для создаваемых файлов",
+      "title_en": "Default permissions for new files",
+      "themes": [
+        "Права на файлы"
+      ],
+      "ru": [
+        "umask",
+        "права по умолчанию",
+        "маска прав",
+        "создаваемых файлов"
+      ],
+      "en": [
+        "umask",
+        "default permissions",
+        "default file mode"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-3",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-3"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "User Environment",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "User Environment"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "UMASK",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "UMASK"
+        }
+      ],
+      "checks": [
+        "ext.umask"
+      ],
+      "measures": []
+    },
+    {
+      "id": "integrity.monitoring",
+      "title": "Контроль целостности файлов",
+      "title_en": "File integrity monitoring",
+      "themes": [
+        "Целостность"
+      ],
+      "ru": [
+        "контроль целостности",
+        "целостность программного обеспечения",
+        "целостности файлов",
+        "aide",
+        "afick",
+        "изменений в системных файлах",
+        "эталонные контрольные суммы"
+      ],
+      "en": [
+        "file integrity monitoring",
+        "integrity checking",
+        "aide",
+        "change detection",
+        "fim"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Мероприятия: контроль целостности",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Measures: integrity monitoring"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ОЦЛ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ОЦЛ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ОЦЛ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ОЦЛ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SI-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SI-7"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "11.5.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "11.5.2"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "3.14",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "3.14"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "OPS.1.1.5",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "OPS.1.1.5"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ОЦЛ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ОЦЛ"
+        }
+      ],
+      "checks": [
+        "ext.aide_installed"
+      ],
+      "measures": []
+    },
+    {
+      "id": "time.sync",
+      "title": "Синхронизация системного времени",
+      "title_en": "System time synchronisation",
+      "themes": [
+        "Регистрация событий"
+      ],
+      "ru": [
+        "синхронизация времени",
+        "единое время",
+        "источник точного времени",
+        "ntp",
+        "chrony",
+        "временные метки событий"
+      ],
+      "en": [
+        "time synchronization",
+        "clock synchronization",
+        "ntp",
+        "chrony",
+        "time source",
+        "timestamps"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АУД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АУД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-8",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-8"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "10.6",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "10.6"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.17",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.17"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "8.4",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "8.4"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "ext.chrony_installed"
+      ],
+      "measures": []
+    },
+    {
+      "id": "logging.remote",
+      "title": "Централизованный сбор журналов",
+      "title_en": "Centralised log collection",
+      "themes": [
+        "Регистрация событий"
+      ],
+      "ru": [
+        "централизованный сбор",
+        "централизованное хранение журналов",
+        "передача событий",
+        "siem",
+        "syslog",
+        "rsyslog",
+        "удалённый сервер журналов",
+        "сбора событий безопасности"
+      ],
+      "en": [
+        "centralized logging",
+        "log forwarding",
+        "remote syslog",
+        "siem",
+        "log aggregation",
+        "central log server",
+        "forwarded to a central"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АУД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АУД"
+        },
+        {
+          "family": "ГОСТ Р 59547-2021",
+          "ref": "разделы 4–5",
+          "verify": true,
+          "family_en": "GOST R 59547-2021",
+          "ref_en": "sections 4–5"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "МАС",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "МАС"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-4",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-4"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "10.3.3",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "10.3.3"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "8.9",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "8.9"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "DE.CM",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "DE.CM"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "OPS.1.1.5",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "OPS.1.1.5"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "ext.rsyslog_remote"
+      ],
+      "measures": []
+    },
+    {
+      "id": "logging.retention",
+      "title": "Срок хранения журналов событий",
+      "title_en": "Event log retention",
+      "themes": [
+        "Регистрация событий"
+      ],
+      "ru": [
+        "срок хранения",
+        "хранение журналов",
+        "ротация журналов",
+        "logrotate",
+        "не менее трёх месяцев",
+        "архивирование журналов",
+        "удаляться при ротации",
+        "не должны удаляться"
+      ],
+      "en": [
+        "log retention",
+        "log rotation",
+        "logrotate",
+        "retain audit logs",
+        "audit trail history"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-11",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-11"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "10.5.1",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "10.5.1"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "8.10",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "8.10"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "ext.auditd_keep_logs"
+      ],
+      "measures": []
+    },
+    {
+      "id": "network.firewall",
+      "title": "Межсетевой экран на узле",
+      "title_en": "Host firewall",
+      "themes": [
+        "Сетевые параметры"
+      ],
+      "ru": [
+        "межсетевой экран",
+        "межсетевого экранирования",
+        "сегментация",
+        "фильтрация трафика",
+        "firewalld",
+        "nftables",
+        "iptables",
+        "ufw",
+        "брандмауэр",
+        "персональный межсетевой экран"
+      ],
+      "en": [
+        "host firewall",
+        "firewall",
+        "network segmentation",
+        "traffic filtering",
+        "nftables",
+        "iptables",
+        "windows firewall"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Сегментация и межсетевое экранирование",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Segmentation and firewalling"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "СМЭ",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "СМЭ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-7"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "1.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "1.2"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "4.4",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "4.4"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.22",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.22"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "NET.3.2",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "NET.3.2"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Межсетевое экранирование",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Firewalling"
+        }
+      ],
+      "checks": [
+        "ext.firewall_active",
+        "ext.win_firewall"
+      ],
+      "measures": []
+    },
+    {
+      "id": "ssh.crypto",
+      "title": "Стойкие алгоритмы шифрования SSH",
+      "title_en": "Strong SSH ciphers",
+      "themes": [
+        "Удалённый доступ",
+        "Криптография"
+      ],
+      "ru": [
+        "криптостойкие",
+        "стойкие алгоритмы",
+        "алгоритмы шифрования",
+        "ciphers",
+        "macs",
+        "устаревших алгоритмов",
+        "шифрование трафика",
+        "режим cbc"
+      ],
+      "en": [
+        "strong ciphers",
+        "weak ciphers",
+        "ssh ciphers",
+        "macs",
+        "kexalgorithms",
+        "cbc mode"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита каналов передачи данных и сетевого взаимодействия",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Protection of data channels and network communication"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-8",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-8"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "4.2.1",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "4.2.1"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.24",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.24"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "SSH Server Configuration",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "SSH Server Configuration"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "SSH Ciphers",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "SSH Ciphers"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ЗИС"
+        }
+      ],
+      "checks": [
+        "ext.ssh_weak_ciphers"
+      ],
+      "measures": []
+    },
+    {
+      "id": "access.login_banner",
+      "title": "Предупреждение при входе в систему",
+      "title_en": "Login warning banner",
+      "themes": [
+        "Удалённый доступ"
+      ],
+      "ru": [
+        "предупреждение при входе",
+        "уведомление пользователя",
+        "баннер",
+        "предупреждающее сообщение",
+        "предупреждение о мониторинге"
+      ],
+      "en": [
+        "login banner",
+        "warning banner",
+        "system use notification",
+        "legal notice",
+        "issue.net"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-8",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-8"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Warning Banners",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Warning Banners"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "Banner",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "Banner"
+        }
+      ],
+      "checks": [
+        "ext.ssh_banner"
+      ],
+      "measures": []
+    },
+    {
+      "id": "access.login_grace",
+      "title": "Ограничение времени на аутентификацию",
+      "title_en": "Authentication time limit",
+      "themes": [
+        "Удалённый доступ"
+      ],
+      "ru": [
+        "времени на аутентификацию",
+        "logingracetime",
+        "время ожидания входа"
+      ],
+      "en": [
+        "login grace time",
+        "logingracetime",
+        "authentication timeout"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "CIS Benchmark",
+          "ref": "SSH Server Configuration",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "SSH Server Configuration"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-12",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-12"
+        }
+      ],
+      "checks": [
+        "ext.ssh_login_grace"
+      ],
+      "measures": []
+    },
+    {
+      "id": "media.removable",
+      "title": "Контроль подключения съёмных носителей",
+      "title_en": "Removable media control",
+      "themes": [
+        "Защита носителей"
+      ],
+      "ru": [
+        "съёмных носителей",
+        "съёмные носители",
+        "машинных носителей",
+        "usb",
+        "usb-накопител",
+        "подключение носителей",
+        "запрет usb",
+        "защита машинных носителей",
+        "защите машинных носителей"
+      ],
+      "en": [
+        "removable media",
+        "usb storage",
+        "usb-storage",
+        "external storage",
+        "media use"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита конечных устройств",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Endpoint protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗНИ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗНИ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ЗНИ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ЗНИ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "MP-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "MP-7"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "7.10",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "7.10"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "10.3",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "10.3"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "usb-storage",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "usb-storage"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ЗНИ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ЗНИ"
+        }
+      ],
+      "checks": [
+        "ext.usb_storage"
+      ],
+      "measures": []
+    },
+    {
+      "id": "malware.antivirus",
+      "title": "Антивирусная защита",
+      "title_en": "Anti-malware protection",
+      "themes": [
+        "Защита от вредоносного кода"
+      ],
+      "ru": [
+        "антивирусная защита",
+        "антивирусной защиты",
+        "вредоносного программного обеспечения",
+        "вредоносного кода",
+        "средства антивирусной защиты",
+        "антивирус"
+      ],
+      "en": [
+        "antivirus",
+        "anti-malware",
+        "malware protection",
+        "malicious code",
+        "endpoint protection"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Антивирусная защита",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Anti-malware protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "АВЗ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "АВЗ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "АВЗ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "АВЗ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "ЗВК",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "ЗВК"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SI-3",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SI-3"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "5.2",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "5.2"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "10",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "10"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.7",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.7"
+        },
+        {
+          "family": "BSI IT-Grundschutz",
+          "ref": "OPS.1.1.4",
+          "verify": true,
+          "family_en": "BSI IT-Grundschutz",
+          "ref_en": "OPS.1.1.4"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АВЗ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АВЗ"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_antivirus"
+      ]
+    },
+    {
+      "id": "intrusion.detection",
+      "title": "Обнаружение и предотвращение вторжений",
+      "title_en": "Intrusion detection and prevention",
+      "themes": [
+        "Обнаружение вторжений"
+      ],
+      "ru": [
+        "обнаружение вторжений",
+        "предотвращение вторжений",
+        "системы обнаружения",
+        "сов",
+        "компьютерных атак",
+        "нетипичной активности"
+      ],
+      "en": [
+        "intrusion detection",
+        "intrusion prevention",
+        "ids",
+        "ips",
+        "network monitoring"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Обнаружение и предотвращение вторжений на сетевом уровне",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Network-level intrusion detection and prevention"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "СОВ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "СОВ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "СОВ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "СОВ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "ВСА",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "ВСА"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SI-4",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SI-4"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "11.5.1",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "11.5.1"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "13",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "13"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "DE.CM",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "DE.CM"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "СОВ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "СОВ"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.5",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.5"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_ids"
+      ]
+    },
+    {
+      "id": "boot.bootloader",
+      "title": "Защита загрузчика паролем",
+      "title_en": "Bootloader password protection",
+      "themes": [
+        "Загрузка системы"
+      ],
+      "ru": [
+        "загрузчик",
+        "загрузчика",
+        "grub",
+        "доверенная загрузка",
+        "параметров загрузки",
+        "несанкционированной загрузки",
+        "доверенной загрузки"
+      ],
+      "en": [
+        "bootloader password",
+        "grub password",
+        "secure boot",
+        "boot settings"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита конечных устройств",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Endpoint protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "УПД",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "УПД"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-3",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-3"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Secure Boot Settings",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Secure Boot Settings"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "GRUB password",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "GRUB password"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "УПД.3",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "УПД.3"
+        }
+      ],
+      "checks": [
+        "ext.grub_password"
+      ],
+      "measures": []
+    },
+    {
+      "id": "software.restriction",
+      "title": "Ограничение программной среды",
+      "title_en": "Software restriction",
+      "themes": [
+        "Ограничение программной среды"
+      ],
+      "ru": [
+        "ограничение программной среды",
+        "замкнутая программная среда",
+        "зпс",
+        "запуск только разрешённого",
+        "белый список приложений",
+        "applocker",
+        "контроль запуска"
+      ],
+      "en": [
+        "application allowlisting",
+        "application whitelisting",
+        "software restriction",
+        "applocker",
+        "allowed software"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита конечных устройств",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Endpoint protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ОПС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ОПС"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ОПС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ОПС"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-7"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "2.5",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "2.5"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.19",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.19"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ОПС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ОПС"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_software_restriction"
+      ]
+    },
+    {
+      "id": "win.smb1",
+      "title": "Отключение протокола SMBv1",
+      "title_en": "SMBv1 disabled",
+      "themes": [
+        "Сетевые службы",
+        "Windows"
+      ],
+      "ru": [
+        "smbv1",
+        "smb1",
+        "устаревшей версии протокола smb",
+        "mrxsmb10"
+      ],
+      "en": [
+        "smbv1",
+        "smb1",
+        "smb version 1",
+        "mrxsmb10",
+        "smb v1"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-7"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "SMBv1",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "SMBv1"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Microsoft Windows Server",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Microsoft Windows Server"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Устаревшие протоколы SMBv1 и NTLMv1",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Legacy SMBv1 and NTLMv1 protocols"
+        }
+      ],
+      "checks": [
+        "ext.win_smb1"
+      ],
+      "measures": []
+    },
+    {
+      "id": "win.uac",
+      "title": "Контроль учётных записей Windows (UAC)",
+      "title_en": "Windows User Account Control (UAC)",
+      "themes": [
+        "Повышение привилегий",
+        "Windows"
+      ],
+      "ru": [
+        "контроль учётных записей",
+        "uac",
+        "повышения прав",
+        "enablelua"
+      ],
+      "en": [
+        "user account control",
+        "uac",
+        "enablelua",
+        "elevation prompt"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-6",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-6"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "UAC",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "UAC"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Microsoft Windows",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Microsoft Windows"
+        }
+      ],
+      "checks": [
+        "ext.win_uac"
+      ],
+      "measures": []
+    },
+    {
+      "id": "win.autorun",
+      "title": "Отключение автозапуска со съёмных носителей",
+      "title_en": "AutoRun from removable media disabled",
+      "themes": [
+        "Защита носителей",
+        "Windows"
+      ],
+      "ru": [
+        "автозапуск",
+        "автозапуска",
+        "autorun",
+        "autoplay"
+      ],
+      "en": [
+        "autorun",
+        "autoplay",
+        "nodrivetypeautorun"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗНИ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗНИ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "MP-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "MP-7"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "AutoRun",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "AutoRun"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Microsoft Windows",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Microsoft Windows"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ЗНИ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ЗНИ"
+        }
+      ],
+      "checks": [
+        "ext.win_autorun"
+      ],
+      "measures": []
+    },
+    {
+      "id": "win.lm_hash",
+      "title": "Запрет хранения LM-хешей паролей",
+      "title_en": "LM password hashes not stored",
+      "themes": [
+        "Парольная политика",
+        "Windows"
+      ],
+      "ru": [
+        "lm-хеш",
+        "lm hash",
+        "nolmhash",
+        "устаревшего формата",
+        "в формате lan manager",
+        "хеш-значения паролей в формате"
+      ],
+      "en": [
+        "lm hash",
+        "lan manager hash",
+        "nolmhash",
+        "hash value"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-5"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "NoLMHash",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "NoLMHash"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Microsoft Windows",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Microsoft Windows"
+        }
+      ],
+      "checks": [
+        "ext.win_lm_hash"
+      ],
+      "measures": []
+    },
+    {
+      "id": "win.rdp_nla",
+      "title": "Проверка подлинности на уровне сети для RDP",
+      "title_en": "Network Level Authentication for RDP",
+      "themes": [
+        "Удалённый доступ",
+        "Windows"
+      ],
+      "ru": [
+        "rdp",
+        "удалённого рабочего стола",
+        "проверка подлинности на уровне сети",
+        "nla"
+      ],
+      "en": [
+        "rdp",
+        "remote desktop",
+        "network level authentication",
+        "nla"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "ИАФ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "ИАФ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-17",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-17"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "RDP NLA",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "RDP NLA"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Microsoft Windows",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Microsoft Windows"
+        }
+      ],
+      "checks": [
+        "ext.win_rdp_nla"
+      ],
+      "measures": []
+    },
+    {
+      "id": "win.powershell_logging",
+      "title": "Журналирование PowerShell",
+      "title_en": "PowerShell logging",
+      "themes": [
+        "Регистрация событий",
+        "Windows"
+      ],
+      "ru": [
+        "powershell",
+        "журналирование сценариев",
+        "scriptblocklogging"
+      ],
+      "en": [
+        "powershell logging",
+        "script block logging",
+        "scriptblocklogging"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "РСБ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "РСБ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AU-12",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AU-12"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "PowerShell Script Block Logging",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "PowerShell Script Block Logging"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "АУД.4",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "АУД.4"
+        },
+        {
+          "family": "ФСТЭК, Рекомендации по регистрации событий (2026)",
+          "ref": "Состав и хранение событий",
+          "verify": true,
+          "family_en": "FSTEC, security event logging (2026)",
+          "ref_en": "Event set and retention"
+        }
+      ],
+      "checks": [
+        "ext.win_ps_logging"
+      ],
+      "measures": []
+    },
+    {
+      "id": "virt.security",
+      "title": "Защита среды виртуализации",
+      "title_en": "Virtualisation environment protection",
+      "themes": [
+        "Виртуализация"
+      ],
+      "ru": [
+        "виртуализации",
+        "гипервизор",
+        "виртуальных машин",
+        "облачных вычислений"
+      ],
+      "en": [
+        "virtualization security",
+        "hypervisor",
+        "virtual machines",
+        "cloud computing"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита виртуализации и облачных вычислений",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Virtualisation and cloud protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗСВ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗСВ"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ЗСВ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ЗСВ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "ЗСВ",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "ЗСВ"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-7"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_virtualization"
+      ]
+    },
+    {
+      "id": "containers.security",
+      "title": "Защита контейнерных сред",
+      "title_en": "Container environment protection",
+      "themes": [
+        "Контейнеры"
+      ],
+      "ru": [
+        "контейнер",
+        "контейнерных сред",
+        "оркестрации",
+        "kubernetes",
+        "docker"
+      ],
+      "en": [
+        "container security",
+        "container orchestration",
+        "kubernetes",
+        "docker"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита технологий контейнерных сред и их оркестрации",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Container technology and orchestration protection"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "CM-7",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "CM-7"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_containers"
+      ]
+    },
+    {
+      "id": "services.email",
+      "title": "Защита сервисов электронной почты",
+      "title_en": "Email service protection",
+      "themes": [
+        "Прикладные сервисы"
+      ],
+      "ru": [
+        "электронной почты",
+        "почтовых сервисов",
+        "фишинг",
+        "почтового сервера"
+      ],
+      "en": [
+        "email security",
+        "mail server",
+        "phishing",
+        "email protection"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита сервисов электронной почты",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Email service protection"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "9",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "9"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SI-8",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SI-8"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_email"
+      ]
+    },
+    {
+      "id": "services.web",
+      "title": "Защита веб-технологий и программных интерфейсов",
+      "title_en": "Web technology and API protection",
+      "themes": [
+        "Прикладные сервисы"
+      ],
+      "ru": [
+        "веб-приложений",
+        "веб-технологий",
+        "программных интерфейсов",
+        "api",
+        "веб-сервера"
+      ],
+      "en": [
+        "web application security",
+        "web technologies",
+        "api security",
+        "web server"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита веб-технологий",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Web technology protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита программных интерфейсов взаимодействия приложений",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Application programming interface protection"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "16",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "16"
+        },
+        {
+          "family": "PCI DSS v4.0",
+          "ref": "6.4",
+          "verify": true,
+          "family_en": "PCI DSS v4.0",
+          "ref_en": "6.4"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_web_api"
+      ]
+    },
+    {
+      "id": "devices.mobile",
+      "title": "Защита мобильных устройств",
+      "title_en": "Mobile device protection",
+      "themes": [
+        "Конечные устройства"
+      ],
+      "ru": [
+        "мобильных устройств",
+        "смартфон",
+        "планшет",
+        "mdm"
+      ],
+      "en": [
+        "mobile devices",
+        "mdm",
+        "smartphones",
+        "tablets"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита мобильных устройств",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Mobile device protection"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-19",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-19"
+        },
+        {
+          "family": "ISO/IEC 27002:2022",
+          "ref": "8.1",
+          "verify": true,
+          "family_en": "ISO/IEC 27002:2022",
+          "ref_en": "8.1"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_mobile"
+      ]
+    },
+    {
+      "id": "network.wireless",
+      "title": "Защита беспроводного доступа",
+      "title_en": "Wireless access protection",
+      "themes": [
+        "Сетевые службы"
+      ],
+      "ru": [
+        "беспроводного доступа",
+        "беспроводных сетей",
+        "wi-fi",
+        "точек доступа"
+      ],
+      "en": [
+        "wireless access",
+        "wireless networks",
+        "wi-fi",
+        "access points"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита точек беспроводного доступа",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Wireless access point protection"
+        },
+        {
+          "family": "ФСТЭК, приказ №21 (ПДн)",
+          "ref": "ЗИС",
+          "verify": true,
+          "family_en": "FSTEC Order No. 21 (personal data)",
+          "ref_en": "ЗИС"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "AC-18",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "AC-18"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "12.6",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "12.6"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_wireless"
+      ]
+    },
+    {
+      "id": "network.ddos",
+      "title": "Защита от атак типа «отказ в обслуживании»",
+      "title_en": "Denial-of-service protection",
+      "themes": [
+        "Сетевые службы"
+      ],
+      "ru": [
+        "отказ в обслуживании",
+        "ddos",
+        "атак на доступность"
+      ],
+      "en": [
+        "denial of service",
+        "ddos",
+        "dos attacks"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Защита от компьютерных атак, направленных на отказ в обслуживании",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Protection against denial-of-service attacks"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "SC-5",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "SC-5"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_ddos"
+      ]
+    },
+    {
+      "id": "org.monitoring",
+      "title": "Мониторинг информационной безопасности",
+      "title_en": "Security monitoring",
+      "themes": [
+        "Организационные меры",
+        "Регистрация событий"
+      ],
+      "ru": [
+        "мониторинг информационной безопасности",
+        "мониторинга событий",
+        "анализ событий безопасности",
+        "выявление инцидентов",
+        "реагирование на инциденты"
+      ],
+      "en": [
+        "security monitoring",
+        "incident detection",
+        "incident response",
+        "security event analysis"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, приказ №117",
+          "ref": "Мероприятия: мониторинг информационной безопасности",
+          "verify": true,
+          "family_en": "FSTEC Order No. 117",
+          "ref_en": "Measures: security monitoring"
+        },
+        {
+          "family": "ГОСТ Р 59547-2021",
+          "ref": "разделы 4–5",
+          "verify": true,
+          "family_en": "GOST R 59547-2021",
+          "ref_en": "sections 4–5"
+        },
+        {
+          "family": "ФСТЭК, приказ №239 (КИИ)",
+          "ref": "ИНЦ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 239 (critical infrastructure)",
+          "ref_en": "ИНЦ"
+        },
+        {
+          "family": "ГОСТ Р 57580.1-2017",
+          "ref": "МАС",
+          "verify": true,
+          "family_en": "GOST R 57580.1-2017",
+          "ref_en": "МАС"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IR-4",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IR-4"
+        },
+        {
+          "family": "NIST CSF 2.0",
+          "ref": "DE.AE",
+          "verify": true,
+          "family_en": "NIST CSF 2.0",
+          "ref_en": "DE.AE"
+        },
+        {
+          "family": "CIS Controls v8",
+          "ref": "17",
+          "verify": true,
+          "family_en": "CIS Controls v8",
+          "ref_en": "17"
+        },
+        {
+          "family": "ФСТЭК, приказ №31 (АСУ ТП)",
+          "ref": "ИНЦ",
+          "verify": true,
+          "family_en": "FSTEC Order No. 31 (industrial control systems)",
+          "ref_en": "ИНЦ"
+        }
+      ],
+      "checks": [],
+      "measures": [
+        "ext.org_monitoring"
+      ]
+    },
+    {
+      "id": "win.ntlm",
+      "title": "Запрет протоколов LM и NTLMv1",
+      "title_en": "LM and NTLMv1 protocols disabled",
+      "themes": [
+        "Сетевые службы",
+        "Windows"
+      ],
+      "ru": [
+        "ntlmv1",
+        "ntlm",
+        "проверки подлинности lan manager",
+        "только ntlmv2",
+        "устаревшего протокола аутентификации"
+      ],
+      "en": [
+        "ntlmv1",
+        "ntlm",
+        "lan manager authentication level",
+        "ntlmv2 responses only",
+        "refuse lm and ntlm"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Устаревшие протоколы SMBv1 и NTLMv1",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Legacy SMBv1 and NTLMv1 protocols"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-2",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-2"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "LAN Manager authentication level",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "LAN Manager authentication level"
+        },
+        {
+          "family": "CIS Benchmark",
+          "ref": "Microsoft Windows",
+          "verify": true,
+          "family_en": "CIS Benchmark",
+          "ref_en": "Microsoft Windows"
+        }
+      ],
+      "checks": [
+        "ext.win_ntlmv2"
+      ],
+      "measures": []
+    },
+    {
+      "id": "win.autologon",
+      "title": "Запрет автоматического входа в систему",
+      "title_en": "Automatic logon disabled",
+      "themes": [
+        "Управление доступом",
+        "Windows"
+      ],
+      "ru": [
+        "автоматический вход",
+        "автоматического входа",
+        "без ввода пароля",
+        "autoadminlogon",
+        "автовход"
+      ],
+      "en": [
+        "automatic logon",
+        "autoadminlogon",
+        "autologon",
+        "password is always required"
+      ],
+      "user_created": false,
+      "user_modified": false,
+      "user_ru": [],
+      "user_en": [],
+      "hidden_ru": [],
+      "hidden_en": [],
+      "doc_hints": [
+        {
+          "family": "ФСТЭК, Рекомендации по типовым ошибкам конфигурации (2026)",
+          "ref": "Автоматический вход на серверах",
+          "verify": true,
+          "family_en": "FSTEC, typical configuration errors (2026)",
+          "ref_en": "Automatic logon on servers"
+        },
+        {
+          "family": "NIST SP 800-53 Rev. 5",
+          "ref": "IA-2",
+          "verify": true,
+          "family_en": "NIST SP 800-53 Rev. 5",
+          "ref_en": "IA-2"
+        },
+        {
+          "family": "DISA STIG",
+          "ref": "Automatic logon",
+          "verify": true,
+          "family_en": "DISA STIG",
+          "ref_en": "Automatic logon"
+        }
+      ],
+      "checks": [
+        "ext.win_autologon"
+      ],
+      "measures": []
+    }
+  ],
+  "synonyms": [
+    {
+      "variant": "код доступа",
+      "canonical": "пароль",
+      "user": false
+    },
+    {
+      "variant": "секретный код",
+      "canonical": "пароль",
+      "user": false
+    },
+    {
+      "variant": "кодов доступа",
+      "canonical": "паролей",
+      "user": false
+    },
+    {
+      "variant": "ключевая информация",
+      "canonical": "пароль",
+      "user": false
+    },
+    {
+      "variant": "знаков",
+      "canonical": "символов",
+      "user": false
+    },
+    {
+      "variant": "полномочия доступа",
+      "canonical": "права доступа",
+      "user": false
+    },
+    {
+      "variant": "полномочий доступа",
+      "canonical": "прав доступа",
+      "user": false
+    },
+    {
+      "variant": "административными полномочиями",
+      "canonical": "привилегированная учётная запись",
+      "user": false
+    },
+    {
+      "variant": "административные полномочия",
+      "canonical": "привилегированная учётная запись",
+      "user": false
+    },
+    {
+      "variant": "повышением полномочий",
+      "canonical": "повышение привилегий",
+      "user": false
+    },
+    {
+      "variant": "учётными данными",
+      "canonical": "учётная запись",
+      "user": false
+    },
+    {
+      "variant": "протоколирования",
+      "canonical": "регистрации событий",
+      "user": false
+    },
+    {
+      "variant": "протоколирование",
+      "canonical": "регистрация событий",
+      "user": false
+    },
+    {
+      "variant": "фиксация значимых событий",
+      "canonical": "регистрация событий",
+      "user": false
+    },
+    {
+      "variant": "фиксация событий",
+      "canonical": "регистрация событий",
+      "user": false
+    },
+    {
+      "variant": "сохранности",
+      "canonical": "защита журналов",
+      "user": false
+    },
+    {
+      "variant": "без криптографической защиты",
+      "canonical": "незащищённый протокол",
+      "user": false
+    },
+    {
+      "variant": "криптографической защиты",
+      "canonical": "шифрование",
+      "user": false
+    },
+    {
+      "variant": "подготовка по вопросам",
+      "canonical": "обучение",
+      "user": false
+    },
+    {
+      "variant": "подготовку по вопросам",
+      "canonical": "обучение",
+      "user": false
+    },
+    {
+      "variant": "работники проходят",
+      "canonical": "персонал",
+      "user": false
+    },
+    {
+      "variant": "выдачи, корректировки и отзыва",
+      "canonical": "предоставления, изменения и отзыва",
+      "user": false
+    },
+    {
+      "variant": "временно приостанавливается",
+      "canonical": "блокируется",
+      "user": false
+    },
+    {
+      "variant": "приостанавливается",
+      "canonical": "блокируется",
+      "user": false
+    },
+    {
+      "variant": "сетевой доступ",
+      "canonical": "удалённый доступ",
+      "user": false
+    },
+    {
+      "variant": "напрямую запрещается",
+      "canonical": "запрещается",
+      "user": false
+    },
+    {
+      "variant": "не разрешается",
+      "canonical": "не допускается",
+      "user": false
+    },
+    {
+      "variant": "резервное сохранение",
+      "canonical": "резервное копирование",
+      "user": false
+    },
+    {
+      "variant": "устранение недостатков",
+      "canonical": "устранение уязвимостей",
+      "user": false
+    }
+  ]
+}
