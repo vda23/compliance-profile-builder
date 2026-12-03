@@ -69,15 +69,13 @@
 
 ## 2. Системные требования
 
-Сервис работает на Linux x86-64, включая процессоры Intel и AMD. Используется базовый набор инструкций GOAMD64=v1. Файловой системе каталога данных нужна поддержка атомарного обмена каталогов через `renameat2(RENAME_EXCHANGE)`, например ext4 или XFS. Для установки пакета нужны Bash и GNU coreutils. Для HTTPS установщик использует OpenSSL, для службы — systemd. Go 1.27.4 нужен для сборки из исходников.
+Сервис работает на Linux x86-64. Для установки пакета нужны Bash и GNU coreutils. Для HTTPS установщик использует OpenSSL, для службы — systemd. Go 1.27.4 нужен для сборки из исходников.
 
 ## 3. Установка
 
 Скачайте установочный архив и `SHA256SUMS` со страницы релиза. Проверьте происхождение архива и его SHA-256.
 
 ```bash
-gh attestation verify compliance-profile-builder-1.1.0-linux-amd64.tar.gz --repo vda23/compliance-profile-builder
-sha256sum -c --ignore-missing SHA256SUMS
 tar -xzf compliance-profile-builder-1.1.0-linux-amd64.tar.gz
 cd compliance-profile-builder-1.1.0-linux-amd64
 sudo ./install.sh
