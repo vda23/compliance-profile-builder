@@ -31,8 +31,14 @@ done
 [[ $user =~ ^[a-z_][a-z0-9_-]*$ && $user != root ]] || die 'Нужна непривилегированная учётная запись'
 [[ $dir =~ ^/[A-Za-z0-9._/-]+$ && $dir != / && $(realpath -m -- "$dir") == "$dir" && $dir != "$src" ]] || die 'Укажите отдельный абсолютный каталог без символических ссылок'
 [[ -z $cert && -z $key || -f $cert && -f $key && $tls == 1 ]] || die 'Сертификат и ключ указываются вместе'
-[[ -x $src/compliance-profile-builder && -f $src/MANIFEST.sha256 ]] || die 'Распакуйте установочный архив 1.1.0 либо выполните make package.'
+[[ -x $src/compliance-profile-builder && -f $src/MANIFEST.sha256 ]] || die 'Распакуйте установочный архив либо выполните make package.'
 (cd "$src" && sha256sum --check --strict --status MANIFEST.sha256) || die 'Контроль целостности пакета не пройден'
+if [[ -f $dir/.cpb-install ]]; then
+  echo 'Обновляю существующую установку с её действующими параметрами.'
+  upgrade=(--install-dir "$dir")
+  if (( no_service )); then upgrade+=(--no-service); fi
+  exec "$src/update.sh" "${upgrade[@]}"
+fi
 if (( EUID != 0 )); then
   (( no_service )) && [[ $user == "$(id -un)" ]] || die 'Для установки службы нужны права root'
 fi
@@ -53,8 +59,8 @@ fi
 for sub in data data/projects data/knowledge certs; do [[ ! -L $dir/$sub ]] || die "Символическая ссылка в $sub"; done
 stage=$(mktemp -d -- "$dir/.cpb-install-XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
-install -m 0755 -- "$src/compliance-profile-builder" "$src/install.sh" "$src/uninstall.sh" "$stage/"
-install -m 0644 -- "$src/README.md" "$src/AGENTS.md" "$stage/"
+install -m 0755 -- "$src/compliance-profile-builder" "$src/install.sh" "$src/uninstall.sh" "$src/update.sh" "$stage/"
+install -m 0644 -- "$src/README.md" "$src/AGENTS.md" "$src/SECURITY.md" "$src/THIRD_PARTY_NOTICES.txt" "$src/sbom.cdx.json" "$stage/"
 install -d -m 0700 -- "$dir/data" "$dir/data/projects" "$dir/data/knowledge"
 if [[ -z $(ls -A -- "$dir/data/projects") && -d $src/data/projects ]]; then cp -R -- "$src/data/projects/." "$dir/data/projects/"; fi
 if (( EUID == 0 )); then chown -Rh -- "$user:$group" "$dir/data"; fi
@@ -80,7 +86,7 @@ if (( tls )); then
   chmod 0750 "$dir/certs"; chmod 0640 "$dir/certs/server.key"; chmod 0644 "$dir/certs/server.crt"
   args+=(--cert "$dir/certs/server.crt" --key "$dir/certs/server.key")
 fi
-for name in compliance-profile-builder install.sh uninstall.sh README.md AGENTS.md; do mv -fT -- "$stage/$name" "$dir/$name"; done
+for name in compliance-profile-builder install.sh uninstall.sh update.sh README.md AGENTS.md SECURITY.md THIRD_PARTY_NOTICES.txt sbom.cdx.json; do mv -fT -- "$stage/$name" "$dir/$name"; done
 if (( managed )); then touch "$stage/managed"; mv -fT -- "$stage/managed" "$dir/.cpb-managed-user"; fi
 printf '%s\n' "$user" > "$stage/marker"; mv -fT -- "$stage/marker" "$dir/.cpb-install"
 if (( no_service )); then printf 'Запуск от %s: ' "$user"; printf '%q ' "$dir/compliance-profile-builder" "${args[@]}"; echo; exit; fi
@@ -96,6 +102,7 @@ Group=$group
 WorkingDirectory=$dir
 ExecStart=$dir/compliance-profile-builder ${args[*]}
 Restart=on-failure
+TimeoutStopSec=195s
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
@@ -115,3 +122,5 @@ systemctl daemon-reload
 systemctl enable "$unit"
 systemctl restart "$unit"
 systemctl is-active --quiet "$unit"
+# Enrol a new installation in socket activation while the service has no users.
+"$src/update.sh" --install-dir "$dir"

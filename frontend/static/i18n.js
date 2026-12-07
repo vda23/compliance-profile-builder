@@ -353,7 +353,7 @@ const EN = {
   "Номер пункта зарубежного стандарта — ориентир: нумерация меняется между редакциями, сверьте со своей копией документа.": "Clause numbers of foreign standards are a guide: numbering changes between editions, check against your copy.",
   "Назад": "Back",
   "Не удалось открыть базу знаний": "Could not open the knowledge base",
-  "Сервер работает на старой версии": "The server is running an older version",
+  "Сохраните открытые изменения и обновите страницу, чтобы загрузить редактор версии": "Save your changes and refresh the page to load editor version",
   "Интерфейс": "Interface",
   "сервер": "server",
   "неизвестна": "unknown",

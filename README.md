@@ -1,4 +1,4 @@
-# Compliance Profile Builder 1.1.0
+# Compliance Profile Builder 1.1.1
 
 Сервис для создания профилей соответствия в форматах **XCCDF 1.1** и **OVAL 5.11.2** для применения в продукте **Kaspersky Vulnerability Management**. Профиль собирается в браузере — пошаговым мастером, из каталога готовых проверок или автоматически по нормативному документу — и выгружается ZIP-архивом, для импорта в Kaspersky Vulnerability Management.
 
@@ -38,7 +38,7 @@
 17. [Резервное копирование и перенос](#17-резервное-копирование-и-перенос)
 18. [REST API](#18-rest-api)
 19. [Устранение неполадок](#19-устранение-неполадок)
-20. [Ограничения версии 1.1.0](#20-ограничения-версии-110)
+20. [Ограничения версии 1.1.1](#20-ограничения-версии-111)
 21. [Состав архива](#21-состав-архива)
 
 ---
@@ -69,15 +69,15 @@
 
 ## 2. Системные требования
 
-Сервис работает на Linux x86-64. Для установки пакета нужны Bash и GNU coreutils. Для HTTPS установщик использует OpenSSL, для службы — systemd. Go 1.27.4 нужен для сборки из исходников.
+Сервис работает на Linux x86-64. Для установки пакета нужны Bash и GNU coreutils. Для обновления используются также tar, gzip, awk, flock, curl и ss из iproute2. Для HTTPS установщик использует OpenSSL, для службы — systemd. Go 1.27.4 нужен для сборки из исходников.
 
 ## 3. Установка
 
 Скачайте установочный архив и `SHA256SUMS` со страницы релиза. Проверьте происхождение архива и его SHA-256.
 
 ```bash
-tar -xzf compliance-profile-builder-1.1.0-linux-amd64.tar.gz
-cd compliance-profile-builder-1.1.0-linux-amd64
+tar -xzf compliance-profile-builder-1.1.1-linux-amd64.tar.gz
+cd compliance-profile-builder-1.1.1-linux-amd64
 sudo ./install.sh
 ```
 
@@ -93,9 +93,33 @@ sudo ./install.sh
 
 ## 4. Обновление и удаление
 
+### С 1.1.0 или новее
+
+Перенесите в закрытый контур три файла одного [релиза](https://github.com/vda23/compliance-profile-builder/releases/tag/v1.1.1) — `update.sh`, `SHA256SUMS` и архив Linux AMD64. Проверьте происхождение скрипта и архива на машине, принимающей поставку. Для GitHub CLI подойдёт `gh attestation verify ИМЯ_ФАЙЛА --repo vda23/compliance-profile-builder --signer-workflow vda23/compliance-profile-builder/.github/workflows/release.yml`. На сервере из каталога с тремя файлами выполните одну команду:
+
+```bash
+sudo bash ./update.sh --archive ./compliance-profile-builder-1.1.1-linux-amd64.tar.gz
+```
+
+Для нестандартной установки добавьте `--install-dir /путь/к/установке`. Серверу не нужен доступ в интернет. Сценарий сверяет SHA-256 локальной копии архива и файлов поставки, сохраняет предыдущие файлы программы и проверяет версию работающего сервиса через `/api/version`. При ошибке переключения он восстанавливает предыдущую версию. При прерывании питания повторите команду для восстановления незавершённой операции. Повторная установка той же сборки оставляет работающий процесс на месте.
+
+Проекты, правки базы знаний, прежний адрес и порт, сертификаты, unit-файл и его дополнения сохраняются. При первом переходе с 1.1.0 служба кратковременно освобождает порт, пока его принимает systemd. Во время последующих совместимых обновлений systemd удерживает слушающий сокет и ставит новые подключения в очередь. Время ожидания зависит от длительности уже принятых запросов, тайм-аутов клиентов и настроек службы. Открытая вкладка остаётся на текущей форме. Сохраните введённый текст перед ручной перезагрузкой страницы.
+
+Работающая служба обновляется и проверяется автоматически. Если программа запускается вручную, остановите её, выполните ту же команду от владельца установки с `--no-service`, затем запустите привычной командой. У автономной установки проверяется бинарный файл. Для проверки работающего экземпляра откройте `/api/version` после запуска.
+
+Чтобы вернуть предыдущий успешно установленный выпуск, используйте скрипт в рабочем каталоге программы:
+
+```bash
+sudo bash /opt/compliance-profile-builder/update.sh --rollback
+```
+
+При возврате к 1.1.0 последние сохранённые правки проектов остаются на месте. Откат программы и резервное копирование данных выполняют разные задачи. Для остановки службы, уже использующей активацию через сокет, остановите оба unit одной командой `sudo systemctl stop compliance-profile-builder.socket compliance-profile-builder.service`. Для запуска укажите их той же команде с `start`.
+
+### С версии 1.0.0 на Python
+
 При переходе с 1.0.0 остановите старую службу. Сохраните копии каталога `data`, сертификатов и действующего unit-файла. Распакуйте новый пакет отдельно и запустите его установщик с прежними значениями `--install-dir`, `--user`, `--port` и нужным адресом `--host`. Проверить запись данных можно на копии одного проекта. Откройте его, измените метаданные, выполните проверку и выгрузите ZIP. Пользовательский слой базы знаний находится в `data/knowledge/user-knowledge.json`.
 
-Для отката остановите 1.1.0, установите сохранённый дистрибутив 1.0.0 и верните резервную копию данных, сертификаты и unit-файл. Службу запускайте после завершения копирования. Удаление командой `sudo ./uninstall.sh --keep-data` переносит каталог данных в соседний резервный каталог. Ключ `--purge-data` явно разрешает удаление данных.
+Для отката остановите 1.1.1, установите сохранённый дистрибутив 1.0.0 и верните резервную копию данных, сертификаты и unit-файл. Службу запускайте после завершения копирования. Удаление командой `sudo ./uninstall.sh --keep-data` переносит каталог данных в соседний резервный каталог. Ключ `--purge-data` явно разрешает удаление данных.
 
 ## 5. Управление службой и данные
 
@@ -527,7 +551,7 @@ curl --cacert /opt/compliance-profile-builder/certs/server.crt -o my_profile.zip
 
 ---
 
-## 20. Ограничения версии 1.1.0
+## 20. Ограничения версии 1.1.1
 
 - Законы со структурой «статья — часть — пункт» (например, 152-ФЗ) разбираются неверно: части разных статей сливаются. Для технического профиля по персональным данным используйте приказ ФСТЭК №21.
 - Обозначения пунктов вида «ИАФ.1», «AC-7», «V-230221» и требования в таблицах не распознаются.
@@ -538,10 +562,12 @@ curl --cacert /opt/compliance-profile-builder/certs/server.crt -o my_profile.zip
 
 ## 21. Состав архива
 
-Установочный архив содержит бинарный файл, сценарии установки и удаления, два примера, инструкции `README.md`, `AGENTS.md`, `SECURITY.md`, перечень компонентов `sbom.cdx.json`, уведомления правообладателей и контрольные суммы `MANIFEST.sha256`. Источники редактора находятся в `frontend/`, данные каталога и реестра OVAL — в `reference/` репозитория. Пересборка выполняется командой `make package`.
+Установочный архив содержит бинарный файл, сценарии установки, обновления и удаления, два примера, инструкции `README.md`, `AGENTS.md`, `SECURITY.md`, перечень компонентов `sbom.cdx.json`, уведомления правообладателей и контрольные суммы `MANIFEST.sha256`. Источники редактора находятся в `frontend/`, данные каталога и реестра OVAL — в `reference/` репозитория. Пересборка выполняется командой `make package`.
 
 Итоговый план тестирования и карта требований ГОСТ Р 56939-2024 приведены в [AGENTS.md](AGENTS.md). Границы доверия и порядок сообщения об уязвимости описаны в [SECURITY.md](SECURITY.md).
 
 ## English summary
 
-Compliance Profile Builder 1.1.0 builds XCCDF 1.1 and OVAL 5.11.2 profiles for Kaspersky Vulnerability Management. The Linux AMD64 server embeds the bilingual browser editor, catalogs and knowledge base. Projects and knowledge edits use the 1.0.0 storage formats. Download the Linux AMD64 installation archive, verify its provenance and SHA-256, unpack it and run `sudo ./install.sh`. The default endpoint is `https://127.0.0.1:8443/`. See `./install.sh --help` for TLS, service and network options.
+Compliance Profile Builder 1.1.1 builds XCCDF 1.1 and OVAL 5.11.2 profiles for Kaspersky Vulnerability Management. The Linux AMD64 server embeds the bilingual browser editor, catalogs and knowledge base. Projects and knowledge edits use the 1.0.0 storage formats. Download the Linux AMD64 installation archive, verify its provenance and SHA-256, unpack it and run `sudo ./install.sh`. The default endpoint is `https://127.0.0.1:8443/`. See `./install.sh --help` for TLS, service and network options.
+
+Upgrade an existing 1.1.0 installation offline with the release archive, SHA256SUMS and update.sh. Run `sudo bash ./update.sh --archive ./compliance-profile-builder-1.1.1-linux-amd64.tar.gz`. The first migration briefly hands the port to systemd. Later compatible upgrades keep the socket listening during the restart.

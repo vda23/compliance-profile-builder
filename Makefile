@@ -33,4 +33,4 @@ package:
 	bash tools/package.sh
 
 smoke: package
-	bash tools/smoke-package.sh dist/compliance-profile-builder-1.1.0-linux-amd64.tar.gz
+	bash tools/smoke-package.sh dist/compliance-profile-builder-1.1.1-linux-amd64.tar.gz

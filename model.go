@@ -16,7 +16,7 @@ import (
 	"unicode/utf8"
 )
 
-const version = "1.1.0"
+const version = "1.1.1"
 
 //go:embed frontend reference/*.json
 var resources embed.FS
