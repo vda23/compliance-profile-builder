@@ -25,8 +25,10 @@ done
 [[ $dir =~ ^/[A-Za-z0-9._/-]+$ && $dir != / && $(realpath -e -- "$dir") == "$dir" ]] || die 'Укажите существующий каталог установки'
 [[ -f $dir/.cpb-install && ! -L $dir/.cpb-install && -f $dir/$name && ! -L $dir/$name ]] || die 'Требуется установка Go версии 1.1.0 или новее'
 # A privileged updater must not execute from an installation replaceable by the service account.
-for path in "$dir" "$dir/$name" "$dir/.cpb-install"; do
-  [[ $(stat -c %u -- "$path") == "$EUID" && $((8#$(stat -c %a -- "$path") & 022)) == 0 ]] || die "Небезопасный владелец или режим: $path"
+# 1.1.0 created its marker with shell redirection; it can inherit a host ACL.
+# The marker identifies the layout. It is never read or executed by the updater.
+for path in "$dir" "$dir/$name"; do
+  [[ $(stat -c %u -- "$path") == "$EUID" && $((8#$(stat -c %a -- "$path") & 022)) == 0 ]] || die "Небезопасный владелец или режим: $path ($(stat -c '%u:%g %a' -- "$path"))"
 done
 if (( EUID == 0 )); then
   parent=$(dirname -- "$dir")

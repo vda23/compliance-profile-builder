@@ -88,7 +88,9 @@ if (( tls )); then
 fi
 for name in compliance-profile-builder install.sh uninstall.sh update.sh README.md AGENTS.md SECURITY.md THIRD_PARTY_NOTICES.txt sbom.cdx.json; do mv -fT -- "$stage/$name" "$dir/$name"; done
 if (( managed )); then touch "$stage/managed"; mv -fT -- "$stage/managed" "$dir/.cpb-managed-user"; fi
-printf '%s\n' "$user" > "$stage/marker"; mv -fT -- "$stage/marker" "$dir/.cpb-install"
+printf '%s\n' "$user" > "$stage/marker"
+chmod 0600 "$stage/marker"
+mv -fT -- "$stage/marker" "$dir/.cpb-install"
 if (( no_service )); then printf 'Запуск от %s: ' "$user"; printf '%q ' "$dir/compliance-profile-builder" "${args[@]}"; echo; exit; fi
 unit=compliance-profile-builder.service
 cat > "$stage/$unit" <<UNIT

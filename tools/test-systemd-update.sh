@@ -12,14 +12,15 @@ user=cpbci111
 [[ $EUID == 0 && -d /run/systemd/system ]]
 for u in "$unit" "$socket"; do [[ $(systemctl show "$u" -p LoadState --value) == not-found ]]; done
 [[ ! -e $fragment.d ]] && ! id "$user" >/dev/null 2>&1 || { echo 'Test needs an unused instance' >&2; exit 1; }
-work=$(mktemp -d /opt/cpb-test-XXXXXXXX)
+work=$(mktemp -d /var/lib/cpb-test-XXXXXXXX)
 chmod 0755 "$work"
 app=$work/app
 cleanup() {
   local code=$?
   trap - EXIT
   if (( code )); then journalctl -u "$unit" -u "$socket" --no-pager -n 65 >&2 || true; fi
-  systemctl disable --now "$socket" "$unit" >/dev/null 2>&1 || true
+  systemctl disable --now "$socket" >/dev/null 2>&1 || true
+  systemctl disable --now "$unit" >/dev/null 2>&1 || true
   rm -f -- "$fragment" "/etc/systemd/system/$socket" "$fragment.d/test.conf"
   rmdir "$fragment.d" 2>/dev/null || true
   systemctl daemon-reload
@@ -34,7 +35,7 @@ tar -xzf "$old" -C "$work"
 mkdir "$fragment.d"
 cat > "$work/gate" <<GATE
 #!/bin/sh
-if [ -f "$work/deny-candidate" ] && [ "\$("$app/$name" --version 2>&1)" = 1.1.1 ]; then exit 1; fi
+if [ -f "$work/deny-candidate" ] && [ "\$("$app/$name" --version 2>&1)" = 1.1.1 ]; then echo CPB_TEST_DENIED_CANDIDATE >&2; exit 1; fi
 if [ -f "$work/delay" ]; then sleep 2; fi
 exit 0
 GATE
@@ -50,6 +51,8 @@ hash_data > "$work/data-before"
 sha256sum "$fragment" "$fragment.d/test.conf" > "$work/unit-hashes"
 touch "$work/deny-candidate"
 if "$updater" --archive "$new" --install-dir "$app"; then echo 'Candidate should have failed its start' >&2; exit 1; fi
+journalctl -u "$unit" --no-pager > "$work/journal"
+grep -Fq CPB_TEST_DENIED_CANDIDATE "$work/journal"
 rm "$work/deny-candidate"
 "${request[@]}" "$url/version" | jq -e '.version == "1.1.0"'
 [[ ! -e $app/.cpb-updates/pending && ! -e /etc/systemd/system/$socket ]]
