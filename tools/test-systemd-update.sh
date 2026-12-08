@@ -2,7 +2,7 @@
 # Integration test for an isolated, disposable systemd machine.
 set -euo pipefail
 old=$(realpath -- "${1:?archive 1.1.0}")
-new=$(realpath -- "${2:?archive 1.1.1}")
+new=$(realpath -- "${2:?archive 1.1.2}")
 updater=$(dirname -- "$new")/update.sh
 name=compliance-profile-builder
 unit=$name.service
@@ -35,7 +35,7 @@ tar -xzf "$old" -C "$work"
 mkdir "$fragment.d"
 cat > "$work/gate" <<GATE
 #!/bin/sh
-if [ -f "$work/deny-candidate" ] && [ "\$("$app/$name" --version 2>&1)" = 1.1.1 ]; then echo CPB_TEST_DENIED_CANDIDATE >&2; exit 1; fi
+if [ -f "$work/deny-candidate" ] && [ "\$("$app/$name" --version 2>&1)" = 1.1.2 ]; then echo CPB_TEST_DENIED_CANDIDATE >&2; exit 1; fi
 if [ -f "$work/delay" ]; then sleep 2; fi
 exit 0
 GATE
@@ -58,7 +58,7 @@ rm "$work/deny-candidate"
 [[ ! -e $app/.cpb-updates/pending && ! -e /etc/systemd/system/$socket ]]
 diff "$work/data-before" <(hash_data)
 "$updater" --archive "$new" --install-dir "$app"
-"${request[@]}" "$url/version" | jq -e '.version == "1.1.1"'
+"${request[@]}" "$url/version" | jq -e '.version == "1.1.2"'
 sha256sum -c "$work/unit-hashes"
 diff "$work/data-before" <(hash_data)
 systemctl is-active --quiet "$socket"
@@ -76,7 +76,7 @@ systemctl restart --no-block "$unit"
 for ((i=0; i<250; i++)); do [[ $(systemctl show -p SubState --value "$unit") == start-pre ]] && break; sleep .05; done
 [[ $(systemctl show -p SubState --value "$unit") == start-pre ]]
 # Exactly one HTTPS request, with no reconnect retries, sent while the successor is starting.
-"${request[@]}" "$url/version" | jq -e '.version == "1.1.1"'
+"${request[@]}" "$url/version" | jq -e '.version == "1.1.2"'
 wait "$writer"
 grep -Fq 'Saved during restart' "$app/data/projects/sentinel/benchmark-xccdf.xml"
 rm "$work/delay"

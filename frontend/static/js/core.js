@@ -375,7 +375,7 @@ function checked(id) { const el = document.getElementById(id); return el ? el.ch
 /* ===================== Инициализация ===================== */
 
 /* The running Go binary embeds a matching set of editor assets. Keep open forms intact. */
-const APP_VERSION = "1.1.1";
+const APP_VERSION = "1.1.2";
 
 async function checkServerVersion() {
   let server;

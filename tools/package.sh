@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export LC_ALL=C TZ=UTC GOTOOLCHAIN=local GOOS=linux GOARCH=amd64 GOAMD64=v1 CGO_ENABLED=0
 [[ $(go env GOVERSION) == go1.27.4 ]] || { echo 'Use Go 1.27.4 for release builds' >&2; exit 1; }
-version=1.1.1
+version=1.1.2
 name=compliance-profile-builder
 prefix="$name-$version-linux-amd64"
 mkdir -p dist

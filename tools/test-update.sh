@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 old=$(realpath -- "${1:?archive 1.1.0}")
-new=$(realpath -- "${2:?archive 1.1.1}")
+new=$(realpath -- "${2:?archive 1.1.2}")
 name=compliance-profile-builder
 work=$(mktemp -d)
 pid=
@@ -29,7 +29,7 @@ if "$updater" --install-dir "$app" --archive "$new" --sha256 "$(printf '%064d' 0
 [[ $("$app/$name" --version 2>&1) == 1.1.0 ]]
 "$updater" --install-dir "$app" --archive "$new"
 "$app/update.sh" --install-dir "$app" --archive "$new"
-[[ $("$app/$name" --version 2>&1) == 1.1.1 ]]
+[[ $("$app/$name" --version 2>&1) == 1.1.2 ]]
 diff "$work/before" <(data_hash)
 "$app/update.sh" --install-dir "$app" --rollback
 [[ $("$app/$name" --version 2>&1) == 1.1.0 ]]
@@ -40,4 +40,4 @@ mv -- "$app/.cpb-updates/previous" "$app/.cpb-updates/pending"
 "$updater" --install-dir "$app" --rollback
 [[ $("$app/$name" --version 2>&1) == 1.1.0 ]]
 diff "$work/before" <(data_hash)
-echo 'PASS: 1.1.0 to 1.1.1 offline, busy instance, bad digest, repeat, rollback, interrupted update and data hashes.'
+echo 'PASS: 1.1.0 to 1.1.2 offline, busy instance, bad digest, repeat, rollback, interrupted update and data hashes.'

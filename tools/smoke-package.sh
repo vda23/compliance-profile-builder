@@ -9,9 +9,9 @@ cleanup() {
 }
 trap cleanup EXIT
 tar -xzf "$pkg" -C "$scratch"
-bundle="$scratch/compliance-profile-builder-1.1.1-linux-amd64"
+bundle="$scratch/compliance-profile-builder-1.1.2-linux-amd64"
 (cd "$bundle" && sha256sum --check --strict --status MANIFEST.sha256)
-[[ $("$bundle/compliance-profile-builder" --version 2>&1) == 1.1.1 ]]
+[[ $("$bundle/compliance-profile-builder" --version 2>&1) == 1.1.2 ]]
 # The package can be exercised under a normal account, including offline installation.
 app="$scratch/installation"
 port=${CPB_SMOKE_PORT:-18473}
@@ -19,7 +19,7 @@ port=${CPB_SMOKE_PORT:-18473}
 "$app/compliance-profile-builder" --host 127.0.0.1 --port "$port" --data-dir "$app/data" &
 pid=$!
 base="http://127.0.0.1:$port"
-curl --noproxy '*' --retry 15 --retry-delay 1 --retry-connrefused -fsS "$base/api/version" | jq -e '.version == "1.1.1"' >/dev/null
+curl --noproxy '*' --retry 15 --retry-delay 1 --retry-connrefused -fsS "$base/api/version" | jq -e '.version == "1.1.2"' >/dev/null
 curl --noproxy '*' -fsS "$base/" | grep -q '/static/js/core.js'
 curl --noproxy '*' -fsS "$base/api/projects/example_windows_password_policy/validate" | jq -e '.valid' >/dev/null
 curl --noproxy '*' -fsS "$base/api/projects/example_astra_linux_baseline/export" -o "$scratch/profile.zip"

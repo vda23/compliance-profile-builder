@@ -23,7 +23,7 @@ import (
 func run(ctx context.Context, args []string, output io.Writer) error {
 	f := flag.NewFlagSet("compliance-profile-builder", flag.ContinueOnError)
 	f.SetOutput(output)
-	host := f.String("host", "127.0.0.1", "listen address")
+	host := f.String("host", "0.0.0.0", "listen address")
 	port := f.Int("port", 8443, "listen port")
 	cert := f.String("cert", "", "TLS certificate PEM")
 	key := f.String("key", "", "TLS private key PEM")

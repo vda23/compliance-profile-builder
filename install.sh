@@ -4,7 +4,7 @@ umask 077
 src=$(cd -- "$(dirname -- "$0")" && pwd -P)
 dir=/opt/compliance-profile-builder
 user=cpbuilder
-host=127.0.0.1
+host=0.0.0.0
 port= cert= key= no_service=0 tls=1
 cn=$(hostname -f 2>/dev/null || hostname)
 days=365
@@ -73,6 +73,13 @@ if (( tls )); then
   elif [[ ! -f $dir/certs/server.crt || ! -f $dir/certs/server.key ]]; then
     san="DNS:$cn,DNS:localhost,IP:127.0.0.1"
     if [[ $host =~ ^[0-9.]+$ && $host != 0.0.0.0 || $host == *:* && $host != :: ]]; then san="$san,IP:$host"; fi
+    if [[ $host == 0.0.0.0 || $host == :: ]]; then
+      while read -r address; do san="$san,IP:$address"; done < <(ip -o addr show up scope global | awk '$3=="inet" || $3=="inet6" {sub(/\/.*/, "", $4); print $4}' | sort -u)
+    elif [[ $host =~ ^[a-zA-Z0-9.-]+$ && ! $host =~ ^[0-9.]+$ ]]; then
+      san="$san,DNS:$host"
+    fi
+    fqdn=$(hostname -f 2>/dev/null || true)
+    if [[ $fqdn =~ ^[A-Za-z0-9.-]+$ ]]; then san="$san,DNS:$fqdn"; fi
     openssl req -x509 -newkey rsa:3072 -nodes -sha256 -days "$days" -subj "/CN=$cn" \
       -addext "subjectAltName=$san" -keyout "$stage/server.key" -out "$stage/server.crt"
   fi
@@ -91,7 +98,13 @@ if (( managed )); then touch "$stage/managed"; mv -fT -- "$stage/managed" "$dir/
 printf '%s\n' "$user" > "$stage/marker"
 chmod 0600 "$stage/marker"
 mv -fT -- "$stage/marker" "$dir/.cpb-install"
-if (( no_service )); then printf 'Запуск от %s: ' "$user"; printf '%q ' "$dir/compliance-profile-builder" "${args[@]}"; echo; exit; fi
+if (( no_service )); then
+  scheme=http; if (( tls )); then scheme=https; fi
+  endpoint=$host
+  if [[ $host == 0.0.0.0 || $host == :: ]]; then endpoint=$(hostname -f || hostname); fi
+  [[ $endpoint != *:* ]] || endpoint="[$endpoint]"
+  printf 'Адрес после ручного запуска: %s://%s:%s/\n' "$scheme" "$endpoint" "$port"
+  printf 'Запуск от %s: ' "$user"; printf '%q ' "$dir/compliance-profile-builder" "${args[@]}"; echo; exit; fi
 unit=compliance-profile-builder.service
 cat > "$stage/$unit" <<UNIT
 [Unit]
