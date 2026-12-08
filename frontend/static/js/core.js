@@ -374,25 +374,16 @@ function checked(id) { const el = document.getElementById(id); return el ? el.ch
 
 /* ===================== Инициализация ===================== */
 
-/* Версия интерфейса. Должна совпадать с версией сервера (backend/app/server.py). */
-const APP_VERSION = "1.1.0";
+/* The running Go binary embeds a matching set of editor assets. Keep open forms intact. */
+const APP_VERSION = "1.1.2";
 
-/* Сверка версий интерфейса и сервера. Файлы интерфейса сервер читает с диска
-   при каждом запросе, а свой код — один раз при запуске. Если после
-   обновления сервер не перезапустили, интерфейс уже новый, а сервер старый,
-   и новые функции отвечают «Метод API не найден». Такое состояние
-   показывается явно, с командой для исправления. */
 async function checkServerVersion() {
-  let server = null;
-  try { server = (await api.get("/version")).version; } catch (e) { server = null; }
-  if (server === APP_VERSION) return;
+  let server;
+  try { server = (await api.get("/version")).version; } catch { return; }
+  if (!server || server === APP_VERSION || document.querySelector(".version-warning")) return;
   const bar = document.createElement("div");
   bar.className = "version-warning";
-  bar.innerHTML = `
-    <b>${t("Сервер работает на старой версии")}</b>
-    <span>${escapeHtml(t("Интерфейс"))} ${APP_VERSION}, ${escapeHtml(t("сервер"))} ${escapeHtml(server || t("неизвестна"))}.
-    ${t("Часть функций не будет работать, пока сервер не перезапущен")}:</span>
-    <code>sudo systemctl restart compliance-profile-builder</code>`;
+  bar.textContent = t("Сохраните открытые изменения и обновите страницу, чтобы загрузить редактор версии") + " " + server + ".";
   document.body.prepend(bar);
 }
 
@@ -418,6 +409,7 @@ async function init() {
   await loadProjects();
   renderView();
   checkServerVersion();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkServerVersion(); });
   // Экран быстрого старта — только при первом запуске
   if (!localStorage.getItem("cpb-onboarded")) openOnboarding();
 }

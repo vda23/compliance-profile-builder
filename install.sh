@@ -4,7 +4,7 @@ umask 077
 src=$(cd -- "$(dirname -- "$0")" && pwd -P)
 dir=/opt/compliance-profile-builder
 user=cpbuilder
-host=127.0.0.1
+host=0.0.0.0
 port= cert= key= no_service=0 tls=1
 cn=$(hostname -f 2>/dev/null || hostname)
 days=365
@@ -31,8 +31,14 @@ done
 [[ $user =~ ^[a-z_][a-z0-9_-]*$ && $user != root ]] || die 'Нужна непривилегированная учётная запись'
 [[ $dir =~ ^/[A-Za-z0-9._/-]+$ && $dir != / && $(realpath -m -- "$dir") == "$dir" && $dir != "$src" ]] || die 'Укажите отдельный абсолютный каталог без символических ссылок'
 [[ -z $cert && -z $key || -f $cert && -f $key && $tls == 1 ]] || die 'Сертификат и ключ указываются вместе'
-[[ -x $src/compliance-profile-builder && -f $src/MANIFEST.sha256 ]] || die 'Распакуйте установочный архив 1.1.0 либо выполните make package.'
+[[ -x $src/compliance-profile-builder && -f $src/MANIFEST.sha256 ]] || die 'Распакуйте установочный архив либо выполните make package.'
 (cd "$src" && sha256sum --check --strict --status MANIFEST.sha256) || die 'Контроль целостности пакета не пройден'
+if [[ -f $dir/.cpb-install ]]; then
+  echo 'Обновляю существующую установку с её действующими параметрами.'
+  upgrade=(--install-dir "$dir")
+  if (( no_service )); then upgrade+=(--no-service); fi
+  exec "$src/update.sh" "${upgrade[@]}"
+fi
 if (( EUID != 0 )); then
   (( no_service )) && [[ $user == "$(id -un)" ]] || die 'Для установки службы нужны права root'
 fi
@@ -53,8 +59,8 @@ fi
 for sub in data data/projects data/knowledge certs; do [[ ! -L $dir/$sub ]] || die "Символическая ссылка в $sub"; done
 stage=$(mktemp -d -- "$dir/.cpb-install-XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT
-install -m 0755 -- "$src/compliance-profile-builder" "$src/install.sh" "$src/uninstall.sh" "$stage/"
-install -m 0644 -- "$src/README.md" "$src/AGENTS.md" "$stage/"
+install -m 0755 -- "$src/compliance-profile-builder" "$src/install.sh" "$src/uninstall.sh" "$src/update.sh" "$stage/"
+install -m 0644 -- "$src/README.md" "$src/AGENTS.md" "$src/SECURITY.md" "$src/THIRD_PARTY_NOTICES.txt" "$src/sbom.cdx.json" "$stage/"
 install -d -m 0700 -- "$dir/data" "$dir/data/projects" "$dir/data/knowledge"
 if [[ -z $(ls -A -- "$dir/data/projects") && -d $src/data/projects ]]; then cp -R -- "$src/data/projects/." "$dir/data/projects/"; fi
 if (( EUID == 0 )); then chown -Rh -- "$user:$group" "$dir/data"; fi
@@ -67,6 +73,13 @@ if (( tls )); then
   elif [[ ! -f $dir/certs/server.crt || ! -f $dir/certs/server.key ]]; then
     san="DNS:$cn,DNS:localhost,IP:127.0.0.1"
     if [[ $host =~ ^[0-9.]+$ && $host != 0.0.0.0 || $host == *:* && $host != :: ]]; then san="$san,IP:$host"; fi
+    if [[ $host == 0.0.0.0 || $host == :: ]]; then
+      while read -r address; do san="$san,IP:$address"; done < <(ip -o addr show up scope global | awk '$3=="inet" || $3=="inet6" {sub(/\/.*/, "", $4); print $4}' | sort -u)
+    elif [[ $host =~ ^[a-zA-Z0-9.-]+$ && ! $host =~ ^[0-9.]+$ ]]; then
+      san="$san,DNS:$host"
+    fi
+    fqdn=$(hostname -f 2>/dev/null || true)
+    if [[ $fqdn =~ ^[A-Za-z0-9.-]+$ ]]; then san="$san,DNS:$fqdn"; fi
     openssl req -x509 -newkey rsa:3072 -nodes -sha256 -days "$days" -subj "/CN=$cn" \
       -addext "subjectAltName=$san" -keyout "$stage/server.key" -out "$stage/server.crt"
   fi
@@ -80,10 +93,18 @@ if (( tls )); then
   chmod 0750 "$dir/certs"; chmod 0640 "$dir/certs/server.key"; chmod 0644 "$dir/certs/server.crt"
   args+=(--cert "$dir/certs/server.crt" --key "$dir/certs/server.key")
 fi
-for name in compliance-profile-builder install.sh uninstall.sh README.md AGENTS.md; do mv -fT -- "$stage/$name" "$dir/$name"; done
+for name in compliance-profile-builder install.sh uninstall.sh update.sh README.md AGENTS.md SECURITY.md THIRD_PARTY_NOTICES.txt sbom.cdx.json; do mv -fT -- "$stage/$name" "$dir/$name"; done
 if (( managed )); then touch "$stage/managed"; mv -fT -- "$stage/managed" "$dir/.cpb-managed-user"; fi
-printf '%s\n' "$user" > "$stage/marker"; mv -fT -- "$stage/marker" "$dir/.cpb-install"
-if (( no_service )); then printf 'Запуск от %s: ' "$user"; printf '%q ' "$dir/compliance-profile-builder" "${args[@]}"; echo; exit; fi
+printf '%s\n' "$user" > "$stage/marker"
+chmod 0600 "$stage/marker"
+mv -fT -- "$stage/marker" "$dir/.cpb-install"
+if (( no_service )); then
+  scheme=http; if (( tls )); then scheme=https; fi
+  endpoint=$host
+  if [[ $host == 0.0.0.0 || $host == :: ]]; then endpoint=$(hostname -f || hostname); fi
+  [[ $endpoint != *:* ]] || endpoint="[$endpoint]"
+  printf 'Адрес после ручного запуска: %s://%s:%s/\n' "$scheme" "$endpoint" "$port"
+  printf 'Запуск от %s: ' "$user"; printf '%q ' "$dir/compliance-profile-builder" "${args[@]}"; echo; exit; fi
 unit=compliance-profile-builder.service
 cat > "$stage/$unit" <<UNIT
 [Unit]
@@ -96,6 +117,7 @@ Group=$group
 WorkingDirectory=$dir
 ExecStart=$dir/compliance-profile-builder ${args[*]}
 Restart=on-failure
+TimeoutStopSec=195s
 UMask=0077
 NoNewPrivileges=true
 PrivateTmp=true
@@ -115,3 +137,5 @@ systemctl daemon-reload
 systemctl enable "$unit"
 systemctl restart "$unit"
 systemctl is-active --quiet "$unit"
+# Enrol a new installation in socket activation while the service has no users.
+"$src/update.sh" --install-dir "$dir"

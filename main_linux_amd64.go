@@ -23,7 +23,7 @@ import (
 func run(ctx context.Context, args []string, output io.Writer) error {
 	f := flag.NewFlagSet("compliance-profile-builder", flag.ContinueOnError)
 	f.SetOutput(output)
-	host := f.String("host", "127.0.0.1", "listen address")
+	host := f.String("host", "0.0.0.0", "listen address")
 	port := f.Int("port", 8443, "listen port")
 	cert := f.String("cert", "", "TLS certificate PEM")
 	key := f.String("key", "", "TLS private key PEM")
@@ -48,7 +48,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 	}
 	defer s.close()
 	srv := &http.Server{Addr: net.JoinHostPort(*host, strconv.Itoa(*port)), Handler: listenerHandler(s, *host, os.Getenv("CPB_ALLOWED_ORIGINS")), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 90 * time.Second, WriteTimeout: 3 * time.Minute, IdleTimeout: 60 * time.Second, MaxHeaderBytes: 32 << 10, TLSConfig: &tls.Config{MinVersion: tls.VersionTLS12}}
-	l, err := net.Listen("tcp", srv.Addr)
+	l, err := serviceListener(srv.Addr)
 	if err != nil {
 		return err
 	}
@@ -66,7 +66,7 @@ func run(ctx context.Context, args []string, output io.Writer) error {
 	case err := <-result:
 		return err
 	case <-ctx.Done():
-		wait, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+		wait, cancel := context.WithTimeout(context.Background(), 185*time.Second)
 		defer cancel()
 		if err := srv.Shutdown(wait); err != nil {
 			_ = srv.Close()

@@ -2,7 +2,7 @@ name: Verify and release Linux AMD64
 on:
   pull_request:
   push:
-    branches: [main, release/1.1.0]
+    branches: [main, release/1.1.2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -52,7 +52,17 @@ jobs:
           tar -xzf "$RUNNER_TEMP/openscap.tgz" -C "$RUNNER_TEMP" --wildcards '*/schemas/*'
           CPB_XSD_DIR="$RUNNER_TEMP/openscap-$schema_commit/schemas" bash tools/smoke-package.sh dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
           tar -xzf dist/*-linux-amd64.tar.gz -C "$RUNNER_TEMP"
-          govulncheck -mode=binary "$RUNNER_TEMP/compliance-profile-builder-1.1.0-linux-amd64/compliance-profile-builder" | tee -a dist/govulncheck.txt
+          govulncheck -mode=binary "$RUNNER_TEMP/compliance-profile-builder-1.1.2-linux-amd64/compliance-profile-builder" | tee -a dist/govulncheck.txt
+      - name: Exercise upgrades from the published 1.1.0 package
+        run: |
+          set -euo pipefail
+          old="$RUNNER_TEMP/compliance-profile-builder-1.1.0-linux-amd64.tar.gz"
+          curl --fail --location --silent --show-error --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.0/$(basename "$old")" -o "$old"
+          bash tools/test-update.sh "$old" dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
+          sudo bash tools/test-systemd-update.sh "$old" dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
+          prior="$RUNNER_TEMP/compliance-profile-builder-1.1.1-linux-amd64.tar.gz"
+          curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.1/$(basename "$prior")" -o "$prior"
+          sudo bash tools/test-network.sh "$prior" dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
       - name: Retain verified distribution and reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -62,7 +72,7 @@ jobs:
           retention-days: 30
   publish:
     needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/1.1.0'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/1.1.2'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -83,6 +93,7 @@ jobs:
           subject-path: |
             dist/*-linux-amd64.tar.gz
             dist/sbom.cdx.json
+            dist/update.sh
       - name: Publish the tested commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -91,18 +102,23 @@ jobs:
           set -euo pipefail
           cp "$BUNDLE" dist/provenance.jsonl
           gh_cmd=(--repo "$GITHUB_REPOSITORY")
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.1.0" --silent 2>/dev/null; then
-            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.1.0" --jq '.sha')" = "$GITHUB_SHA"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.1.2" --silent 2>/dev/null; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.1.2" --jq '.sha')" = "$GITHUB_SHA"
           else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.1.0 -f sha="$GITHUB_SHA" --silent
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.1.2 -f sha="$GITHUB_SHA" --silent
           fi
-          if gh release view v1.1.0 "${gh_cmd[@]}" >/dev/null 2>&1; then exit 0; fi
+          if gh release view v1.1.2 "${gh_cmd[@]}" >/dev/null 2>&1; then exit 0; fi
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          Сервер Compliance Profile Builder перенесён на Go для Linux AMD64. Сохранены браузерный редактор RU/EN, проекты XCCDF и OVAL, пользовательский словарь, импорт документов и экспорт профилей.
+          Редактор доступен по IP и имени сервера. Установка и обновление выводят URL с фактическим портом. Для перехода с локальной привязки 1.1.0 или 1.1.1 перенесите архив, `update.sh` и `SHA256SUMS` в один каталог и выполните:
 
-          Установочный архив содержит статический бинарный файл. По умолчанию служба слушает 127.0.0.1:8443. Перед обновлением с 1.0.0 сохраните каталог данных, сертификаты и unit-файл. Порядок установки и отката приведён в README.md.
+          ```bash
+          sudo bash ./update.sh --network --archive ./compliance-profile-builder-1.1.2-linux-amd64.tar.gz
+          ```
 
-          План тестирования, результаты проверки совместимости и карта требований ГОСТ Р 56939-2024 находятся в AGENTS.md. К выпуску приложены SBOM, SHA-256, протокол тестов, отчёты анализаторов и подтверждение происхождения сборки.
+          Порт, проекты и сертификаты сохраняются. HTTPS по умолчанию использует 8443, HTTP — 8000. Инструкции по установке и откату — в [README](https://github.com/vda23/compliance-profile-builder/blob/v1.1.2/README.md).
           NOTES
-          gh release create v1.1.0 dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/SHA256SUMS dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt \
-            "${gh_cmd[@]}" --verify-tag --title 'Compliance Profile Builder 1.1.0' --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create v1.1.2 dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/update.sh dist/SHA256SUMS dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt \
+            "${gh_cmd[@]}" --verify-tag --title 'Compliance Profile Builder 1.1.2' --notes-file "$RUNNER_TEMP/notes.md"
+          gh release edit v1.0.0 "${gh_cmd[@]}" --notes 'Конструктор профилей XCCDF/OVAL для Kaspersky Vulnerability Management. Включает мастер, каталог проверок и сборку черновика по документу. Для установки распакуйте ZIP и запустите `sudo bash install.sh`. Перед экспортом проверьте профиль.'
+          gh release edit v1.1.0 "${gh_cmd[@]}" --notes 'Сервер перенесён на Go для Linux AMD64. Редактор RU/EN и формат проектов сохранены. По умолчанию HTTPS доступен на 127.0.0.1:8443. [Миграция с 1.0.0](https://github.com/vda23/compliance-profile-builder/blob/v1.1.0/README.md#4-обновление-и-удаление).'
+          gh release edit v1.1.1 "${gh_cmd[@]}" --notes 'Автономное обновление с 1.1.0 с проверкой SHA-256 и автоматическим откатом. Поместите архив, update.sh и SHA256SUMS в один каталог и выполните `sudo bash ./update.sh --archive ./compliance-profile-builder-1.1.1-linux-amd64.tar.gz`. Порт и TLS сохраняются. Первый переход кратковременно прерывает приём подключений.'
