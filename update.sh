@@ -6,7 +6,7 @@ export LC_ALL=C
 name=compliance-profile-builder
 dir=/opt/$name
 source_dir=$(cd -- "$(dirname -- "$0")" && pwd -P)
-archive= digest= action=update manual=0 network=0
+archive='' digest='' action=update manual=0 network=0
 die() { echo "$*" >&2; exit 1; }
 usage() { echo "update.sh [--install-dir DIR] [--archive FILE [--sha256 DIGEST] | --rollback] [--no-service] [--network]"; }
 while (( $# )); do

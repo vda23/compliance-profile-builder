@@ -2,7 +2,7 @@ name: Verify and release Linux AMD64
 on:
   pull_request:
   push:
-    branches: [main, release/1.1.2]
+    branches: [main, release/1.2.0]
   workflow_dispatch:
 permissions:
   contents: read
@@ -10,24 +10,53 @@ concurrency:
   group: cpb-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  security:
+    name: CodeQL browser security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
+        with:
+          output: results
+          upload: false
+      - name: Require a completed scan without alerts
+        run: |
+          jq -se 'length > 0 and all(.[]; (.runs | length) > 0 and all(.runs[]; (.results | length) == 0))' results/*.sarif
+          jq -s '[.[].runs[] | {tool: .tool.driver.name, version: .tool.driver.semanticVersion, rules: (.tool.driver.rules | length), findings: (.results | length)}]' results/*.sarif > codeql.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: browser-security
+          path: codeql.json
+          if-no-files-found: error
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       GOTOOLCHAIN: local
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
         with:
-          go-version: '1.27.4'
+          go-version: '1.27.5'
           cache: false
       - name: Check sources, platform and data races
         run: |
           set -euo pipefail
           mkdir -p dist
-          make check 2>&1 | tee dist/test-report.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libxml2-utils rpm rpm2cpio cpio podman shellcheck
+          shellcheck -S warning ./*.sh tools/*.sh packaging/preflight packaging/transaction
+          node tools/test-editor.mjs | tee dist/test-report.txt
+          make check 2>&1 | tee -a dist/test-report.txt
           go tool cover -func=dist/coverage.out >> dist/test-report.txt
           make fuzz 2>&1 | tee -a dist/test-report.txt
       - name: Inspect code and modules
@@ -36,23 +65,23 @@ jobs:
           go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
           go install github.com/securego/gosec/v2/cmd/gosec@v2.30.0
           gosec -fmt=json -out=dist/gosec.json ./...
-          govulncheck ./... | tee dist/govulncheck.txt
+          govulncheck -scan=module | tee dist/govulncheck.txt
+          govulncheck ./... | tee -a dist/govulncheck.txt
       - name: Build twice and test the installation package
         run: |
           set -euo pipefail
-          make package
+          make native
           cp dist/SHA256SUMS "$RUNNER_TEMP/first-build.sha256"
-          make package
+          make native
           cmp "$RUNNER_TEMP/first-build.sha256" dist/SHA256SUMS
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libxml2-utils
+          bash tools/check-native.sh | tee -a dist/test-report.txt
           schema_commit=6805afb574f6adfc92ff203b1a524e8fb5b52455
           curl --fail --silent --show-error --location --retry 3 "https://codeload.github.com/OpenSCAP/openscap/tar.gz/$schema_commit" -o "$RUNNER_TEMP/openscap.tgz"
           echo "0e16d20711787d5d440224bf717b4b5541975ec0f30fec3ad23c6e53d1dc98f4  $RUNNER_TEMP/openscap.tgz" | sha256sum -c
           tar -xzf "$RUNNER_TEMP/openscap.tgz" -C "$RUNNER_TEMP" --wildcards '*/schemas/*'
           CPB_XSD_DIR="$RUNNER_TEMP/openscap-$schema_commit/schemas" bash tools/smoke-package.sh dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
           tar -xzf dist/*-linux-amd64.tar.gz -C "$RUNNER_TEMP"
-          govulncheck -mode=binary "$RUNNER_TEMP/compliance-profile-builder-1.1.2-linux-amd64/compliance-profile-builder" | tee -a dist/govulncheck.txt
+          govulncheck -mode=binary "$RUNNER_TEMP/compliance-profile-builder-1.2.0-linux-amd64/compliance-profile-builder" | tee -a dist/govulncheck.txt
       - name: Exercise upgrades from the published 1.1.0 package
         run: |
           set -euo pipefail
@@ -63,6 +92,19 @@ jobs:
           prior="$RUNNER_TEMP/compliance-profile-builder-1.1.1-linux-amd64.tar.gz"
           curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.1/$(basename "$prior")" -o "$prior"
           sudo bash tools/test-network.sh "$prior" dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
+      - name: Test DEB and RPM installation, upgrade and removal under systemd
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/native"
+          mkdir -p "$work"
+          bash tools/native-packages.sh 2
+          cp dist/*.deb dist/*.rpm packaging/preflight "$work/"
+          rm dist/*-2_amd64.deb dist/*-2.x86_64.rpm
+          prior=compliance-profile-builder-1.1.2-linux-amd64.tar.gz
+          curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.2/$prior" -o "$work/$prior"
+          sudo bash tools/test-native.sh deb "$work" 2>&1 | tee -a dist/test-report.txt
+          bash tools/test-rpm-systemd.sh "$work" 2>&1 | tee -a dist/test-report.txt
+          (cd dist && sha256sum -c SHA256SUMS)
       - name: Retain verified distribution and reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -71,11 +113,12 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   publish:
-    needs: verify
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/1.1.2'
+    needs: [verify, security]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/release/1.2.0'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: write
       id-token: write
       attestations: write
@@ -84,13 +127,34 @@ jobs:
         with:
           name: linux-amd64
           path: dist
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: browser-security
+          path: dist
+      - name: Confirm the PR passed for this release commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for _ in {1..60}; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=pull_request&head_sha=$GITHUB_SHA" \
+              --jq '.workflow_runs | map(select(.head_branch == "release/1.2.0")) | first | .conclusion // "pending"')
+            case "$result" in
+              success) exit 0 ;;
+              pending) sleep 8 ;;
+              *) echo "PR verification: $result"; exit 1 ;;
+            esac
+          done
+          exit 1
       - name: Verify retained hashes
         working-directory: dist
         run: sha256sum -c SHA256SUMS
       - id: provenance
-        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        uses: actions/attest-build-provenance@43d14bc2b83dec42d39ecae14e916627a18bb661
         with:
           subject-path: |
+            dist/*.deb
+            dist/*.rpm
             dist/*-linux-amd64.tar.gz
             dist/sbom.cdx.json
             dist/update.sh
@@ -102,23 +166,23 @@ jobs:
           set -euo pipefail
           cp "$BUNDLE" dist/provenance.jsonl
           gh_cmd=(--repo "$GITHUB_REPOSITORY")
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.1.2" --silent 2>/dev/null; then
-            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.1.2" --jq '.sha')" = "$GITHUB_SHA"
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.2.0" --silent 2>/dev/null; then
+            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.2.0" --jq '.sha')" = "$GITHUB_SHA"
           else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.1.2 -f sha="$GITHUB_SHA" --silent
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.2.0 -f sha="$GITHUB_SHA" --silent
           fi
-          if gh release view v1.1.2 "${gh_cmd[@]}" >/dev/null 2>&1; then exit 0; fi
+          if gh release view v1.2.0 "${gh_cmd[@]}" >/dev/null 2>&1; then exit 0; fi
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          Редактор доступен по IP и имени сервера. Установка и обновление выводят URL с фактическим портом. Для перехода с локальной привязки 1.1.0 или 1.1.1 перенесите архив, `update.sh` и `SHA256SUMS` в один каталог и выполните:
+          **Linux AMD64 с systemd.** Скачайте пакет своей системы и выполните одну команду для установки или перехода с работающей 1.1.2 в стандартном каталоге.
 
-          ```bash
-          sudo bash ./update.sh --network --archive ./compliance-profile-builder-1.1.2-linux-amd64.tar.gz
-          ```
+          | Система | Команда |
+          |---|---|
+          | Debian / Ubuntu | `sudo apt install ./compliance-profile-builder_1.2.0-1_amd64.deb` |
+          | Fedora / DNF | `sudo dnf install ./compliance-profile-builder-1.2.0-1.x86_64.rpm` |
 
-          Порт, проекты и сертификаты сохраняются. HTTPS по умолчанию использует 8443, HTTP — 8000. Инструкции по установке и откату — в [README](https://github.com/vda23/compliance-profile-builder/blob/v1.1.2/README.md).
+          При первой установке нужен свободный TCP-порт **8443**. Чтобы выбрать другой порт, перед установкой запишите его номер в `/etc/compliance-profile-builder/port`. Ограничьте доступ доверенной сетью. Адрес редактора — `https://<IP-или-FQDN>:<порт>/`.
+
+          Обновление сохраняет порт, проекты, базу знаний и сертификаты. Исправлена генерация сертификата для длинных DNS-имён. Для нестандартного каталога используйте архив. [Инструкции и проверка пакета](https://github.com/vda23/compliance-profile-builder/blob/v1.2.0/README.md).
           NOTES
-          gh release create v1.1.2 dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/update.sh dist/SHA256SUMS dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt \
-            "${gh_cmd[@]}" --verify-tag --title 'Compliance Profile Builder 1.1.2' --notes-file "$RUNNER_TEMP/notes.md"
-          gh release edit v1.0.0 "${gh_cmd[@]}" --notes 'Конструктор профилей XCCDF/OVAL для Kaspersky Vulnerability Management. Включает мастер, каталог проверок и сборку черновика по документу. Для установки распакуйте ZIP и запустите `sudo bash install.sh`. Перед экспортом проверьте профиль.'
-          gh release edit v1.1.0 "${gh_cmd[@]}" --notes 'Сервер перенесён на Go для Linux AMD64. Редактор RU/EN и формат проектов сохранены. По умолчанию HTTPS доступен на 127.0.0.1:8443. [Миграция с 1.0.0](https://github.com/vda23/compliance-profile-builder/blob/v1.1.0/README.md#4-обновление-и-удаление).'
-          gh release edit v1.1.1 "${gh_cmd[@]}" --notes 'Автономное обновление с 1.1.0 с проверкой SHA-256 и автоматическим откатом. Поместите архив, update.sh и SHA256SUMS в один каталог и выполните `sudo bash ./update.sh --archive ./compliance-profile-builder-1.1.1-linux-amd64.tar.gz`. Порт и TLS сохраняются. Первый переход кратковременно прерывает приём подключений.'
+          gh release create v1.2.0 dist/*.deb dist/*.rpm dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/update.sh dist/SHA256SUMS dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt dist/codeql.json \
+            "${gh_cmd[@]}" --verify-tag --title 'Compliance Profile Builder 1.2.0' --notes-file "$RUNNER_TEMP/notes.md"

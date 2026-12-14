@@ -1,0 +1,46 @@
+#!/bin/bash
+# Run before unpacking and again once all package dependencies are available.
+set -euo pipefail
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+name=compliance-profile-builder
+root=/opt/$name
+units=/etc/systemd/system
+port_file=/etc/$name/port
+fail() { echo "$*" >&2; exit 1; }
+[[ -d /run/systemd/system ]] || fail 'Нужна работающая система с systemd.'
+[[ $(realpath -m "$root") == "$root" ]] || fail "Недопустимая ссылка в $root"
+for path in /opt "$root"; do
+    [[ ! -e $path ]] || [[ $(stat -c %u "$path") == 0 && $((8#$(stat -c %a "$path") & 022)) == 0 ]] || fail "Проверьте права $path"
+done
+if [[ -f $root/.cpb-install && ! -L $root/.cpb-install ]]; then
+    if [[ -d $root/.cpb-retained && ! -L $root/.cpb-retained ]]; then
+        for unit in "$name.service" "$name.socket"; do
+            [[ ! -L $units/$unit ]] || fail "Проверьте ссылку $unit"
+            if [[ -e $units/$unit ]]; then
+                cmp -s "$root/.cpb-retained/$unit" "$units/$unit" || fail "Обнаружен другой $unit"
+            fi
+        done
+        exit 0
+    fi
+    [[ -f $units/$name.service && ! -L $units/$name.service ]] &&
+        grep -Fq "ExecStart=$root/$name " "$units/$name.service" ||
+        fail 'Для нестандартной установки используйте обновление из архива.'
+    [[ -f $root/$name && ! -L $root/$name ]] || fail 'Проверьте установленный файл службы.'
+    systemctl is-active --quiet "$name.service" || fail "Сначала запустите $name.service."
+    exit 0
+fi
+[[ ! -e $root || ( -d $root && -z $(ls -A "$root") ) ]] || fail "Каталог $root занят."
+for unit in "$name.service" "$name.socket"; do
+    [[ $(systemctl show -p LoadState --value "$unit") == not-found && ! -L $units/$unit ]] ||
+        fail "Уже существует $unit. Обновите нестандартную установку из архива."
+done
+port=8443
+if [[ -e $port_file || -L $port_file ]]; then
+    [[ -f $port_file && $(realpath "$port_file") == "$port_file" ]] || fail "Проверьте $port_file"
+    port=$(cat "$port_file")
+fi
+[[ $port =~ ^[1-9][0-9]{0,4}$ && $port -le 65535 ]] || fail "В $port_file требуется число 1–65535."
+if command -v ss >/dev/null; then
+    listeners=$(ss -H -ltn "sport = :$port")
+    [[ -z $listeners ]] || fail "TCP-порт $port занят. Запишите свободный порт в $port_file и повторите установку."
+fi

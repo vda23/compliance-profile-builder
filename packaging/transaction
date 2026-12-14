@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+name=compliance-profile-builder
+payload=/usr/lib/$name
+root=/opt/$name
+units=/etc/systemd/system
+saved=$root/.cpb-retained
+marker=$root/.cpb-native
+files=("$name" install.sh update.sh uninstall.sh README.md AGENTS.md SECURITY.md THIRD_PARTY_NOTICES.txt sbom.cdx.json)
+
+configure() {
+    (cd "$payload" && sha256sum --strict --status -c MANIFEST.sha256)
+    bash "$payload/preflight"
+    if [[ -d $saved ]]; then
+        # Recover only the root-owned units saved on package removal.
+        [[ -f $saved/$name.service && ! -L $saved/$name.service ]]
+        if [[ ! -f $units/$name.service ]]; then
+            for file in "${files[@]}"; do
+                cp -pT --remove-destination "$payload/$file" "$root/$file"
+            done
+        fi
+        for unit in "$name.service" "$name.socket"; do
+            if [[ -f $saved/$unit ]]; then install -m0644 "$saved/$unit" "$units/$unit"; fi
+        done
+        systemctl daemon-reload
+        if [[ -f $saved/$name.socket ]]; then systemctl enable --now "$name.socket"; fi
+        systemctl enable --now "$name.service"
+    fi
+    args=()
+    if [[ ! -f $root/.cpb-install && -f /etc/$name/port ]]; then
+        args=(--port "$(cat "/etc/$name/port")")
+    fi
+    "$payload/install.sh" "${args[@]}"
+    systemctl is-active --quiet "$name.service"
+    cmp "$payload/$name" "$root/$name"
+    touch "$marker"
+    rm -rf -- "$saved"
+}
+
+remove() {
+    [[ -f $marker ]] || return 0
+    [[ $(realpath "$root") == "$root" && $(stat -c %u "$root") == 0 && ! -L $saved ]]
+    exec {lock}<"$root"
+    flock -n "$lock"
+    if [[ -f $units/$name.service ]]; then
+        grep -Fq "ExecStart=$root/$name " "$units/$name.service"
+        if [[ -f $units/$name.socket ]]; then
+            grep -Fxq "# Compliance Profile Builder socket for $root" "$units/$name.socket"
+        fi
+        install -d -m0700 "$saved"
+        install -m0600 "$units/$name.service" "$saved/"
+        if [[ -f $units/$name.socket ]]; then
+            install -m0600 "$units/$name.socket" "$saved/"
+            systemctl disable --now "$name.socket"
+            rm -- "$units/$name.socket"
+        fi
+        systemctl disable --now "$name.service"
+        rm -- "$units/$name.service"
+        systemctl daemon-reload
+    fi
+    for file in "${files[@]}"; do rm -f -- "$root/$file"; done
+    rm -rf -- "$root/.cpb-updates"
+    rm -f -- "$marker"
+    echo "Проекты, настройки и сертификаты сохранены в $root."
+}
+
+case "$1" in
+    configure) configure ;;
+    remove) remove ;;
+    *) exit 2 ;;
+esac

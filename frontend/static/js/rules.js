@@ -28,8 +28,10 @@ function totalDefinitions() {
 function nextXccdfId(list, prefix) {
   let max = 0;
   (list || []).forEach(x => {
-    const m = new RegExp("^" + prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(\\d+)$").exec(x.id || "");
-    if (m) max = Math.max(max, parseInt(m[1], 10));
+    const id = String(x.id || "");
+    if (!id.startsWith(prefix)) return;
+    const suffix = id.slice(prefix.length);
+    if (/^[0-9]+$/.test(suffix)) max = Math.max(max, parseInt(suffix, 10));
   });
   return prefix + (max + 1);
 }
