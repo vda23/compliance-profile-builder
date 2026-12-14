@@ -177,36 +177,44 @@ jobs:
             dist/*-linux-amd64.tar.gz
             dist/sbom.cdx.json
             dist/update.sh
+      - name: Verify and retain the previous distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          api="repos/$GH_REPO"
+          current=$(gh api "$api/git/ref/tags/v1.2.0" --jq .object.sha)
+          [[ "$current" == 04d196aba56a6cd1e9347de054cfc3b9bf737ab5 || "$current" == "$GITHUB_SHA" ]]
+          mkdir original
+          gh release download v1.2.0 --dir original
+          gh api "$api/releases/tags/v1.2.0" > original/release.json
+          jq -e '.id == 481517932 and (.immutable | not)' original/release.json
+          jq -r '.assets[] | (.digest | ltrimstr("sha256:")) + "  " + .name' original/release.json > original/files.sha256
+          (cd original && sha256sum -c files.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: before-reissue-${{ github.run_attempt }}
+          path: original/
+          if-no-files-found: error
+          retention-days: 90
       - name: Publish the tested commit
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
           set -euo pipefail
           cp "$BUNDLE" dist/provenance.jsonl
-          export GH_REPO="$GITHUB_REPOSITORY"
           api="repos/$GH_REPO"
           original=04d196aba56a6cd1e9347de054cfc3b9bf737ab5
           current=$(gh api "$api/git/ref/tags/v1.2.0" --jq .object.sha)
-          if [[ "$current" == "$GITHUB_SHA" ]]; then
-            gh release view v1.2.0 --json assets --jq '.assets[].name' | grep -Fx 'compliance-profile-builder_1.2.0-2_amd64.deb'
-            exit 0
-          fi
-          test "$current" = "$original"
           test "$(gh api "$api/git/ref/heads/release/1.2.0" --jq .object.sha)" = "$GITHUB_SHA"
-          gh api "$api/releases/tags/v1.2.0" > release.json
-          jq -e '.id == 481517932 and (.immutable | not) and (.assets | length == 12)' release.json
-          # Keep the original files and description as a private draft for recovery.
-          mkdir original
-          gh release download v1.2.0 --dir original
-          (cd original && sha256sum -c SHA256SUMS)
-          jq -r '.body' release.json > original.md
-          if ! gh release view v1.2.0-1 --json isDraft --jq .isDraft | grep -Fx true; then
-            gh release create v1.2.0-1 original/* --draft --target "$original" --title 'Compliance Profile Builder 1.2.0 (архив первой сборки)' --notes-file original.md
+          if [[ "$current" == "$original" ]]; then
+            gh api --method PATCH "$api/git/refs/tags/v1.2.0" -f sha="$GITHUB_SHA" -F force=false --silent
+          else
+            test "$current" = "$GITHUB_SHA"
           fi
-          gh api "$api/releases" --jq '.[] | select(.tag_name == "v1.2.0-1" and .draft)' > backup.json
-          test -s backup.json
-          jq -e --slurpfile old release.json 'def files: [.assets[] | {name,digest}] | sort_by(.name); .draft and (files == ($old[0] | files))' backup.json
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
           **Compliance Profile Builder 1.2.0 для Linux AMD64** можно установить или обновить одной командой. Нужен systemd.
 
@@ -220,16 +228,18 @@ jobs:
           В сборке **1.2.0-2** добавлены сведения о поставщике пакетов и подпись с версией в редакторе. При обновлении сохраняются порт, проекты, база знаний и сертификаты.
           NOTES
           # Keep the release URL and ID. Upload both packages before updating the instructions.
-          gh release upload v1.2.0 dist/*.deb dist/*.rpm
+          gh release upload v1.2.0 dist/*.deb dist/*.rpm --clobber
           gh release upload v1.2.0 dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/update.sh dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt dist/codeql.json dist/SHA256SUMS --clobber
           gh api "$api/releases/tags/v1.2.0" > uploaded.json
           (cd dist && sha256sum -- *) > expected
           while read -r hash file; do
             jq -e --arg name "$file" --arg digest "sha256:$hash" 'any(.assets[]; .name == $name and .digest == $digest)' uploaded.json >/dev/null
           done < expected
-          test "$(gh api "$api/git/ref/tags/v1.2.0" --jq .object.sha)" = "$original"
-          gh api --method PATCH "$api/git/refs/tags/v1.2.0" -f sha="$GITHUB_SHA" -F force=false --silent
+          test "$(gh api "$api/git/ref/tags/v1.2.0" --jq .object.sha)" = "$GITHUB_SHA"
           gh release edit v1.2.0 --notes-file "$RUNNER_TEMP/notes.md"
-          gh release delete-asset v1.2.0 compliance-profile-builder_1.2.0-1_amd64.deb --yes
-          gh release delete-asset v1.2.0 compliance-profile-builder-1.2.0-1.x86_64.rpm --yes
+          for old in compliance-profile-builder_1.2.0-1_amd64.deb compliance-profile-builder-1.2.0-1.x86_64.rpm; do
+            if jq -e --arg name "$old" 'any(.assets[]; .name == $name)' uploaded.json >/dev/null; then
+              gh release delete-asset v1.2.0 "$old" --yes
+            fi
+          done
           test "$(gh api "$api/releases/tags/v1.2.0" --jq '.assets | length')" = 12
