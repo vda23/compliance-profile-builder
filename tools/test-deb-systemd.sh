@@ -13,7 +13,8 @@ RUN apt-get update -qq && apt-get -y install --no-install-recommends systemd-sys
 CMD ["/sbin/init"]
 IMAGE
 sudo podman build -q -t "localhost/$container" "$work"
-sudo podman run -d --name "$container" --systemd=always --cgroupns=private --cap-add=SYS_PTRACE \
+# The container init process mounts private filesystems for ProtectSystem and PrivateTmp.
+sudo podman run -d --name "$container" --systemd=always --cgroupns=private --cap-add=SYS_PTRACE --cap-add=SYS_ADMIN \
     -v "$files:/packages:ro" -v "$PWD/tools/test-native.sh:/lifecycle.sh:ro" "localhost/$container"
 sudo podman exec "$container" timeout 90 bash -c 'until systemctl is-active --quiet basic.target; do sleep 1; done'
 sudo podman exec "$container" bash /lifecycle.sh deb /packages
