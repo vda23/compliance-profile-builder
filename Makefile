@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 GO ?= go
 FUZZTIME ?= 15s
-.PHONY: check test vet fuzz arch package smoke vuln
+.PHONY: check test vet fuzz arch package native smoke vuln
 check: vet test arch
 
 vet:
@@ -32,5 +32,8 @@ vuln:
 package:
 	bash tools/package.sh
 
+native: package
+	bash tools/native-packages.sh
+
 smoke: package
-	bash tools/smoke-package.sh dist/compliance-profile-builder-1.1.2-linux-amd64.tar.gz
+	bash tools/smoke-package.sh dist/compliance-profile-builder-1.2.0-linux-amd64.tar.gz

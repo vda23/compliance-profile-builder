@@ -5,7 +5,7 @@ src=$(cd -- "$(dirname -- "$0")" && pwd -P)
 dir=/opt/compliance-profile-builder
 user=cpbuilder
 host=0.0.0.0
-port= cert= key= no_service=0 tls=1
+port='' cert='' key='' no_service=0 tls=1
 cn=$(hostname -f 2>/dev/null || hostname)
 days=365
 die() { echo "$*" >&2; exit 1; }
@@ -80,6 +80,8 @@ if (( tls )); then
     fi
     fqdn=$(hostname -f 2>/dev/null || true)
     if [[ $fqdn =~ ^[A-Za-z0-9.-]+$ ]]; then san="$san,DNS:$fqdn"; fi
+    # OpenSSL limits the subject CN to 64 characters. Keep the complete DNS name in SAN.
+    if (( ${#cn} > 64 )); then cn=compliance-profile-builder; fi
     openssl req -x509 -newkey rsa:3072 -nodes -sha256 -days "$days" -subj "/CN=$cn" \
       -addext "subjectAltName=$san" -keyout "$stage/server.key" -out "$stage/server.crt"
   fi

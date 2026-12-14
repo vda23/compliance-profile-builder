@@ -1,4 +1,4 @@
-Go runtime and standard library 1.27.4
+Go runtime and standard library 1.27.5
 ======================================
 Copyright 2009 The Go Authors.
 

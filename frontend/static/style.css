@@ -139,7 +139,16 @@ html, body {
 }
 .import-label:hover { color: var(--accent); border-color: var(--accent-dim); }
 
-.main { flex: 1; min-width: 0; padding: 28px 36px 60px; overflow-y: auto; }
+.main { flex: 1; min-width: 0; padding: 28px 36px 60px; overflow-y: auto; display: flex; flex-direction: column; }
+#view-root { flex: 1 0 auto; min-width: 0; }
+.app-credit {
+  margin-top: 32px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
 
 .empty-state {
   color: var(--text-faint); font-size: 13px; margin-top: 80px; text-align: center;

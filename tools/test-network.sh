@@ -34,7 +34,7 @@ verify() {
   local scheme=$1 port=$2
   shift 2
   for host in 192.0.2.1 "$fqdn"; do
-    client "$@" --resolve "$fqdn:$port:192.0.2.1" "$scheme://$host:$port/api/version" | jq -e '.version=="1.1.2"'
+    client "$@" --resolve "$fqdn:$port:192.0.2.1" "$scheme://$host:$port/api/version" | jq -e '.version=="1.2.0"'
     client "$@" --resolve "$fqdn:$port:192.0.2.1" "$scheme://$host:$port/" -o "$tmp/editor"
     grep -Fq 'id="btn-new-project"' "$tmp/editor"
   done
@@ -48,7 +48,12 @@ bash "$helper" --network --install-dir "$app" --archive "$archive" | grep -F 'ht
 bash "$helper" --rollback --install-dir "$app"
 if client http://192.0.2.1:19475/; then exit 1; fi
 "$app/uninstall.sh" --user cpbnetci --install-dir "$app" --yes --purge-data
-"$tmp/$name-1.1.2-linux-amd64/install.sh" --user cpbnetci --install-dir "$app" | tee "$tmp/install"
+long_name=runnervmdxvd2.oyjyvzs5hu5elgto0o55h4yjsc.gx.internal.cloudapp.net
+[[ ${#long_name} == 65 ]]
+"$tmp/$name-1.2.0-linux-amd64/install.sh" --user cpbnetci --install-dir "$app" --cn "$long_name" | tee "$tmp/install"
 grep -Fq 'https://192.0.2.1:8443/' "$tmp/install"
 verify https 8443 --cacert "$app/certs/server.crt"
+fqdn=$long_name
+verify https 8443 --cacert "$app/certs/server.crt"
+echo 'PASS: HTTPS certificate and SAN for a 65-character DNS name.'
 echo 'PASS: remote workstation, IP and DNS Host, HTTPS default, custom HTTP port, 1.1.1 upgrade, repeat and network rollback.'

@@ -173,8 +173,11 @@ function escapeHtml(s) {
    Особые аргументы: "$el" — элемент, "$event" — событие,
    "$checked" и "$value" — состояние элемента управления. */
 const UI_EVENTS = ["click", "change", "input"];
+// Accept only handlers registered while rendering the editor.
+const uiHandlers = new Map();
 
 function on(type, fn, ...args) {
+  uiHandlers.set(fn, window[fn]);
   return ` data-${type}="${escapeHtml(fn)}"` +
     (args.length ? ` data-${type}-args="${escapeHtml(JSON.stringify(args))}"` : "");
 }
@@ -183,16 +186,18 @@ function dispatchUiEvent(type, ev) {
   const el = ev.target.closest && ev.target.closest(`[data-${type}]`);
   if (!el) return;
   const name = el.getAttribute(`data-${type}`);
-  const fn = window[name];
+  const fn = uiHandlers.get(name);
   if (typeof fn !== "function") { console.error("Нет обработчика: " + name); return; }
   const raw = el.getAttribute(`data-${type}-args`);
-  // Таблица без прототипа и проверка на «$»: иначе строковый аргумент
-  // "constructor" совпадал с Object.prototype.constructor и подменялся
-  // объектом (нашёл сквозной тест переключения в конструктор).
-  const special = Object.assign(Object.create(null), {
-    "$el": () => el, "$event": () => ev, "$checked": () => el.checked, "$value": () => el.value,
-  });
-  const resolve = a => (typeof a === "string" && a.charAt(0) === "$" && special[a] ? special[a]() : a);
+  function resolve(value) {
+    switch (value) {
+      case "$el": return el;
+      case "$event": return ev;
+      case "$checked": return el.checked;
+      case "$value": return el.value;
+      default: return value;
+    }
+  }
   const args = raw ? JSON.parse(raw).map(resolve) : [];
   fn.apply(el, args);
 }
@@ -375,7 +380,7 @@ function checked(id) { const el = document.getElementById(id); return el ? el.ch
 /* ===================== Инициализация ===================== */
 
 /* The running Go binary embeds a matching set of editor assets. Keep open forms intact. */
-const APP_VERSION = "1.1.2";
+const APP_VERSION = "1.2.0";
 
 async function checkServerVersion() {
   let server;
