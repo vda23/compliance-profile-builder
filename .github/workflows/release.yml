@@ -66,14 +66,22 @@ jobs:
           make native
           cmp "$RUNNER_TEMP/first-build.sha256" dist/SHA256SUMS
           bash tools/check-native.sh | tee -a dist/test-report.txt
+      - name: Check out the original 1.2.0 sources for migration tests
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: 04d196aba56a6cd1e9347de054cfc3b9bf737ab5
+          persist-credentials: false
+          path: revision-one
       - name: Test DEB and RPM installation, upgrade and removal under systemd
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/native"
           mkdir -p "$work"
-          bash tools/native-packages.sh 2
-          cp dist/*.deb dist/*.rpm packaging/preflight "$work/"
-          rm dist/*-2_amd64.deb dist/*-2.x86_64.rpm
+          mv revision-one "$RUNNER_TEMP/revision-one"
+          old="$RUNNER_TEMP/revision-one"
+          make -C "$old" native
+          bash tools/test-revision.sh "$old"/dist/*-linux-amd64.tar.gz dist/*-linux-amd64.tar.gz | tee -a dist/test-report.txt
+          cp "$old"/dist/*.deb "$old"/dist/*.rpm dist/*.deb dist/*.rpm packaging/preflight "$work/"
           prior=compliance-profile-builder-1.1.2-linux-amd64.tar.gz
           curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.2/$prior" -o "$work/$prior"
           status=0
@@ -176,24 +184,52 @@ jobs:
         run: |
           set -euo pipefail
           cp "$BUNDLE" dist/provenance.jsonl
-          gh_cmd=(--repo "$GITHUB_REPOSITORY")
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.2.0" --silent 2>/dev/null; then
-            test "$(gh api "repos/$GITHUB_REPOSITORY/commits/v1.2.0" --jq '.sha')" = "$GITHUB_SHA"
-          else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v1.2.0 -f sha="$GITHUB_SHA" --silent
+          export GH_REPO="$GITHUB_REPOSITORY"
+          api="repos/$GH_REPO"
+          original=04d196aba56a6cd1e9347de054cfc3b9bf737ab5
+          current=$(gh api "$api/git/ref/tags/v1.2.0" --jq .object.sha)
+          if [[ "$current" == "$GITHUB_SHA" ]]; then
+            gh release view v1.2.0 --json assets --jq '.assets[].name' | grep -Fx 'compliance-profile-builder_1.2.0-2_amd64.deb'
+            exit 0
           fi
-          if gh release view v1.2.0 "${gh_cmd[@]}" >/dev/null 2>&1; then exit 0; fi
+          test "$current" = "$original"
+          test "$(gh api "$api/git/ref/heads/release/1.2.0" --jq .object.sha)" = "$GITHUB_SHA"
+          gh api "$api/releases/tags/v1.2.0" > release.json
+          jq -e '.id == 481517932 and (.immutable | not) and (.assets | length == 12)' release.json
+          # Keep the original files and description as a private draft for recovery.
+          mkdir original
+          gh release download v1.2.0 --dir original
+          (cd original && sha256sum -c SHA256SUMS)
+          jq -r '.body' release.json > original.md
+          if ! gh release view v1.2.0-1 --json isDraft --jq .isDraft | grep -Fx true; then
+            gh release create v1.2.0-1 original/* --draft --target "$original" --title 'Compliance Profile Builder 1.2.0 (архив первой сборки)' --notes-file original.md
+          fi
+          gh api "$api/releases" --jq '.[] | select(.tag_name == "v1.2.0-1" and .draft)' > backup.json
+          test -s backup.json
+          jq -e --slurpfile old release.json 'def files: [.assets[] | {name,digest}] | sort_by(.name); .draft and (files == ($old[0] | files))' backup.json
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          **Linux AMD64 с systemd.** Скачайте пакет своей системы и выполните одну команду для установки или перехода с работающей 1.1.2 в стандартном каталоге.
+          **Compliance Profile Builder 1.2.0 для Linux AMD64** можно установить или обновить одной командой. Нужен systemd.
 
-          | Система | Команда |
+          | Формат | Установка и обновление |
           |---|---|
-          | Debian / Ubuntu | `sudo apt install ./compliance-profile-builder_1.2.0-1_amd64.deb` |
-          | Fedora / DNF | `sudo dnf install ./compliance-profile-builder-1.2.0-1.x86_64.rpm` |
+          | DEB | `sudo apt install ./compliance-profile-builder_1.2.0-2_amd64.deb` |
+          | RPM | `sudo dnf install ./compliance-profile-builder-1.2.0-2.x86_64.rpm` |
 
-          При первой установке нужен свободный TCP-порт **8443**. Чтобы выбрать другой порт, перед установкой запишите его номер в `/etc/compliance-profile-builder/port`. Ограничьте доступ доверенной сетью. Адрес редактора — `https://<IP-или-FQDN>:<порт>/`.
+          **Адрес по умолчанию** — `https://<IP-или-FQDN-сервера>:8443/`. [Другой порт](https://github.com/vda23/compliance-profile-builder/blob/v1.2.0/README.md#установка-и-обновление-120) задайте до первой установки. Ограничьте доступ доверенной сетью.
 
-          Обновление сохраняет порт, проекты, базу знаний и сертификаты. Исправлена генерация сертификата для длинных DNS-имён. Для нестандартного каталога используйте архив. [Инструкции и проверка пакета](https://github.com/vda23/compliance-profile-builder/blob/v1.2.0/README.md).
+          В сборке **1.2.0-2** добавлены сведения о поставщике пакетов и подпись с версией в редакторе. При обновлении сохраняются порт, проекты, база знаний и сертификаты.
           NOTES
-          gh release create v1.2.0 dist/*.deb dist/*.rpm dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/update.sh dist/SHA256SUMS dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt dist/codeql.json \
-            "${gh_cmd[@]}" --verify-tag --title 'Compliance Profile Builder 1.2.0' --notes-file "$RUNNER_TEMP/notes.md"
+          # Keep the release URL and ID. Upload both packages before updating the instructions.
+          gh release upload v1.2.0 dist/*.deb dist/*.rpm
+          gh release upload v1.2.0 dist/*-linux-amd64.tar.gz dist/sbom.cdx.json dist/update.sh dist/provenance.jsonl dist/test-report.txt dist/coverage.out dist/gosec.json dist/govulncheck.txt dist/codeql.json dist/SHA256SUMS --clobber
+          gh api "$api/releases/tags/v1.2.0" > uploaded.json
+          (cd dist && sha256sum -- *) > expected
+          while read -r hash file; do
+            jq -e --arg name "$file" --arg digest "sha256:$hash" 'any(.assets[]; .name == $name and .digest == $digest)' uploaded.json >/dev/null
+          done < expected
+          test "$(gh api "$api/git/ref/tags/v1.2.0" --jq .object.sha)" = "$original"
+          gh api --method PATCH "$api/git/refs/tags/v1.2.0" -f sha="$GITHUB_SHA" -F force=false --silent
+          gh release edit v1.2.0 --notes-file "$RUNNER_TEMP/notes.md"
+          gh release delete-asset v1.2.0 compliance-profile-builder_1.2.0-1_amd64.deb --yes
+          gh release delete-asset v1.2.0 compliance-profile-builder-1.2.0-1.x86_64.rpm --yes
+          test "$(gh api "$api/releases/tags/v1.2.0" --jq '.assets | length')" = 12

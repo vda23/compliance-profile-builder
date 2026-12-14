@@ -20,7 +20,9 @@ port=${CPB_SMOKE_PORT:-18473}
 pid=$!
 base="http://127.0.0.1:$port"
 curl --noproxy '*' --retry 15 --retry-delay 1 --retry-connrefused -fsS "$base/api/version" | jq -e '.version == "1.2.0"' >/dev/null
-curl --noproxy '*' -fsS "$base/" | grep -q '/static/js/core.js'
+curl --noproxy '*' -fsS "$base/" -o "$scratch/index.html"
+grep -Fq '/static/js/core.js' "$scratch/index.html"
+grep -Fq 'Designed by Kaspersky Presales Russia Team · v1.2.0' "$scratch/index.html"
 curl --noproxy '*' -fsS "$base/api/projects/example_windows_password_policy/validate" | jq -e '.valid' >/dev/null
 curl --noproxy '*' -fsS "$base/api/projects/example_astra_linux_baseline/export" -o "$scratch/profile.zip"
 unzip -tq "$scratch/profile.zip"

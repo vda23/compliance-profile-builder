@@ -215,7 +215,17 @@ old=$("$dir/$name" --version 2>&1)
 for v in "$old" "$candidate"; do [[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die 'Не удалось прочитать номер версии'; done
 [[ -z $target || $target == "$candidate" ]] || die 'Имя архива и версия программы различаются'
 [[ $(printf '%s\n' "$old" "$candidate" | sort -V | head -1) == "$old" ]] || die 'Для возврата к предыдущей установке используйте --rollback'
-if [[ $old == "$candidate" ]] && ! cmp -s -- "$dir/$name" "$new/$name"; then die 'Под этим номером уже установлен другой бинарный файл'; fi
+# Only the published 1.2.0-1 -> 1.2.0-2 pair may change binaries at the same version.
+same_build=0
+if [[ $old == "$candidate" ]]; then
+  if cmp -s -- "$dir/$name" "$new/$name"; then
+    same_build=1
+  elif [[ $old != 1.2.0 ]] ||
+       ! (cd "$dir" && echo "39bd6c53ded8e395a066f5d992baf9bfeb4efe1bb906b725e576e55426898397  $name" | sha256sum --strict --status -c) ||
+       ! (cd "$new" && echo "7b5d19beeb9acf23eabba042b21329c17d54af7276b0f3a90e9468978d803c2f  $name" | sha256sum --strict --status -c); then
+    die 'Под этим номером уже установлен другой бинарный файл'
+  fi
+fi
 
 for f in "${files[@]}"; do
   [[ ! -L $dir/$f ]] || die "Недопустимая ссылка: $f"
@@ -283,7 +293,7 @@ if (( network )); then
       fi ;;
   esac
 fi
-if [[ $candidate == "$old" && $change_bind == 0 && ( ! -f $snap/online || -f $snap/had-socket ) ]]; then
+if [[ $same_build == 1 && $change_bind == 0 && ( ! -f $snap/online || -f $snap/had-socket ) ]]; then
   echo "Версия $old уже установлена."
   if [[ -f $snap/online ]]; then report_addresses "$snap" "$old" "$bind"; fi
   exit 0
@@ -332,7 +342,7 @@ UNIT
   report_addresses "$pending" "$candidate" "$bind"
 fi
 # Retain the last successful predecessor and replace it only after health verification.
-if [[ $candidate == "$old" && $change_bind == 0 ]]; then
+if [[ $same_build == 1 && $change_bind == 0 ]]; then
   mv -T -- "$pending" "$work/enrolled"
 else
   if [[ -d $previous ]]; then mv -T "$previous" "$work/discard"; fi

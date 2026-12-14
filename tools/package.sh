@@ -19,7 +19,7 @@ install -m 0644 README.md AGENTS.md SECURITY.md THIRD_PARTY_NOTICES.txt "$pkg/"
 cp -R data "$pkg/data"
 go version -m -json "$pkg/$name" | jq --arg v "$version" '{
   bomFormat:"CycloneDX",specVersion:"1.5",version:1,
-  metadata:{component:{type:"application",name:.Path,version:$v}},
+  metadata:{component:{type:"application",name:.Path,version:$v,supplier:{name:"Kaspersky Presales Russia Team"}}},
   components:([{type:"framework",name:"Go standard library and runtime",version:.GoVersion}] +
     [.Deps[] | {type:"library",name:.Path,version:.Version,purl:("pkg:golang/"+.Path+"@"+.Version),
      properties:[{name:"go:module:sum",value:.Sum}]}])

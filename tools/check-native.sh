@@ -2,12 +2,20 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 name=compliance-profile-builder
-deb=dist/${name}_1.2.0-1_amd64.deb
-rpm=dist/$name-1.2.0-1.x86_64.rpm
+deb=dist/${name}_1.2.0-2_amd64.deb
+rpm=dist/$name-1.2.0-2.x86_64.rpm
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
-[[ $(dpkg-deb -f "$deb" Architecture) == amd64 && $(dpkg-deb -f "$deb" Version) == 1.2.0-1 ]]
-[[ $(rpm -qp --qf '%{ARCH}:%{VERSION}-%{RELEASE}' "$rpm") == x86_64:1.2.0-1 ]]
+[[ $(dpkg-deb -f "$deb" Architecture) == amd64 && $(dpkg-deb -f "$deb" Version) == 1.2.0-2 ]]
+[[ $(rpm -qp --qf '%{ARCH}:%{VERSION}-%{RELEASE}' "$rpm") == x86_64:1.2.0-2 ]]
+vendor='Kaspersky Presales Russia Team'
+[[ $(rpm -qp --qf '%{VENDOR}|%{PACKAGER}' "$rpm") == "$vendor|$vendor" ]]
+[[ $(dpkg-deb -f "$deb" Maintainer) == "$vendor <vda23@users.noreply.github.com>" ]]
+for field in Origin Vendor; do
+    [[ $(dpkg-deb -f "$deb" "$field") == "$vendor" ]]
+done
+jq -e --arg vendor "$vendor" '.metadata.component.supplier.name == $vendor' dist/sbom.cdx.json >/dev/null
+echo "PASS: RPM Vendor and Packager, DEB Maintainer, Origin and Vendor, SBOM supplier = $vendor."
 rpmkeys -K "$rpm"
 dpkg-deb -x "$deb" "$stage/deb"
 mkdir "$stage/rpm" "$stage/tar"

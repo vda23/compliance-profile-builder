@@ -1,6 +1,8 @@
 Name:           compliance-profile-builder
 Version:        %{pkg_version}
 Release:        %{pkg_revision}
+Vendor:         %{pkg_vendor}
+Packager:       %{pkg_vendor}
 Summary:        XCCDF and OVAL compliance profile editor
 License:        LicenseRef-Unspecified
 URL:            https://github.com/vda23/compliance-profile-builder

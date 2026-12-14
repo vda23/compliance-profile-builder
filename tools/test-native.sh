@@ -19,6 +19,8 @@ case $format in
     rpm) manager=(dnf -y); reinstall=(reinstall) ;;
     *) exit 2 ;;
 esac
+vendor='Kaspersky Presales Russia Team'
+installed_revision=
 package() {
     local revision=$1
     shift
@@ -28,6 +30,15 @@ package() {
     else
         "${manager[@]}" "$@" "$files/$name-1.2.0-$revision.x86_64.rpm"
         [[ $(rpm -q --qf '%{VERSION}-%{RELEASE}' "$name") == "1.2.0-$revision" ]]
+    fi
+    installed_revision=$revision
+    if [[ $revision == 2 ]]; then
+        if [[ $format == deb ]]; then
+            [[ $(dpkg-query -W -f='${Vendor}|${Origin}|${Maintainer}' "$name") == "$vendor|$vendor|$vendor <vda23@users.noreply.github.com>" ]]
+        else
+            [[ $(rpm -q --qf '%{VENDOR}|%{PACKAGER}' "$name") == "$vendor|$vendor" ]]
+        fi
+        echo "PASS: installed $format inventory metadata for $vendor."
     fi
 }
 check_service() {
@@ -43,6 +54,11 @@ check_service() {
     grep -Fq 'id="btn-new-project"' "$work/index"
     [[ $(stat -c '%u:%a' "$root/certs/server.key") == 0:640 ]]
     if [[ $version == 1.2.0 ]]; then
+        if [[ $installed_revision == 2 ]]; then
+            grep -Fq "Designed by $vendor · v$version" "$work/index"
+        else
+            if grep -Fq "Designed by $vendor" "$work/index"; then exit 1; fi
+        fi
         [[ -f $root/.cpb-native ]]
         cmp "$payload/$name" "$root/$name"
         (cd "$payload" && sha256sum --check --strict --status MANIFEST.sha256)
@@ -78,9 +94,16 @@ package 2 "${reinstall[@]}"
 check_service "$port"
 sha256sum -c "$work/units"
 remove_package
-package 1 install
+package 2 install
 check_service "$port"
 sha256sum -c "$work/units"
+remove_package
+# A clean revision 2 installation must work without any old package or retained files.
+mv "$root" "$work/recovered"
+echo "$port" > "/etc/$name/port"
+package 2 install
+check_service "$port"
+snapshot
 remove_package
 echo "PASS: $format installation, package upgrade, reinstall, removal, recovery and TLS on port $port."
 
@@ -94,7 +117,7 @@ tar -xzf "$files/$old.tar.gz" -C "$work"
 bash "$work/$old/install.sh" --cn localhost --port 19445
 check_service 19445 1.1.2
 snapshot
-package 1 install
+package 2 install
 check_service 19445
 sha256sum -c "$work/units"
 check_data

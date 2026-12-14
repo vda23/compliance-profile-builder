@@ -17,10 +17,12 @@ echo 9443 | sudo tee /etc/compliance-profile-builder/port
 
 | Система | Установить или обновить |
 |---|---|
-| Debian / Ubuntu | `sudo apt install ./compliance-profile-builder_1.2.0-1_amd64.deb` |
-| Fedora / совместимые с DNF | `sudo dnf install ./compliance-profile-builder-1.2.0-1.x86_64.rpm` |
+| Debian / Ubuntu | `sudo apt install ./compliance-profile-builder_1.2.0-2_amd64.deb` |
+| Fedora / совместимые с DNF | `sudo dnf install ./compliance-profile-builder-1.2.0-2.x86_64.rpm` |
 
 Установщик запускает службу и выводит адреса редактора. По умолчанию откройте `https://<IP-сервера>:8443/` или `https://<FQDN-сервера>:8443/`. Проверьте DNS на рабочем месте и доверие к сертификату. При первом запуске создаётся самоподписанный сертификат.
+
+**Обновление с 1.2.0-1.** Установите пакет 1.2.0-2 из таблицы и обновите страницу редактора. Внизу страницы появится подпись «Designed by Kaspersky Presales Russia Team · v1.2.0». Поставщик записан в метаданных пакета. В Kaspersky VM проверяйте карточку новой ревизии после синхронизации Агента администрирования.
 
 **Переход с 1.1.2.** Для работающей службы в `/opt/compliance-profile-builder` достаточно команды из таблицы. Пакет сохраняет текущие адрес, порт, режим HTTP/HTTPS, сертификаты, проекты и правки базы знаний. Файл `port` применяется только к новой установке. Для последующих обновлений используйте пакет той же системы. Удаление через `sudo apt remove compliance-profile-builder` или `sudo dnf remove compliance-profile-builder` останавливает службу и сохраняет данные, ключи и настройки в `/opt/compliance-profile-builder` для повторной установки.
 

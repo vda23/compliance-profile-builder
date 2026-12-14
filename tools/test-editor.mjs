@@ -10,6 +10,12 @@ const editor = vm.createContext({
 editor.window = editor;
 const source = file => readFileSync("frontend/static/js/" + file, "utf8");
 for (const file of ["core.js", "rules.js"]) vm.runInContext(source(file), editor);
+const html = readFileSync("frontend/index.html", "utf8");
+const version = vm.runInContext("APP_VERSION", editor);
+const credit = `Designed by Kaspersky Presales Russia Team · v${version}`;
+assert.equal(html.split(credit).length, 2);
+assert(html.includes(`<footer class="app-credit" lang="en">${credit}</footer>`));
+console.log("PASS: persistent editor credit matches the client version.");
 let received;
 editor.testHandler = value => { received = value; };
 const input = `<test attr="x">&' текст`;
