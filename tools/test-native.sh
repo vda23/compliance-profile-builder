@@ -86,6 +86,8 @@ echo "PASS: $format installation, package upgrade, reinstall, removal, recovery 
 
 # Start over in the isolated runner and migrate the published archive.
 mv "$root" "$work/previous"
+# DNF may autoremove OpenSSL with the RPM. The standalone 1.1.2 installer requires it.
+if [[ $format == rpm ]]; then dnf -y install openssl; fi
 old=$name-1.1.2-linux-amd64
 printf '%s  %s\n' 4e99f2517f0a1da3d81fd2b30656f57e585496841ec5fcdfe71510643fcf2d28 "$files/$old.tar.gz" | sha256sum -c
 tar -xzf "$files/$old.tar.gz" -C "$work"
