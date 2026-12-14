@@ -48,7 +48,7 @@ jobs:
         with:
           go-version: '1.27.5'
           cache: false
-      - name: Check sources, platform and data races
+      - name: Check installation scripts and editor
         run: |
           set -euo pipefail
           mkdir -p dist
@@ -56,6 +56,33 @@ jobs:
           sudo apt-get install -y --no-install-recommends libxml2-utils rpm rpm2cpio cpio podman shellcheck
           shellcheck -S warning ./*.sh tools/*.sh packaging/preflight packaging/transaction
           node tools/test-editor.mjs | tee dist/test-report.txt
+      - name: Build twice and test the installation package
+        run: |
+          set -euo pipefail
+          make native
+          cp dist/SHA256SUMS "$RUNNER_TEMP/first-build.sha256"
+          make native
+          cmp "$RUNNER_TEMP/first-build.sha256" dist/SHA256SUMS
+          bash tools/check-native.sh | tee -a dist/test-report.txt
+      - name: Test DEB and RPM installation, upgrade and removal under systemd
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/native"
+          mkdir -p "$work"
+          bash tools/native-packages.sh 2
+          cp dist/*.deb dist/*.rpm packaging/preflight "$work/"
+          rm dist/*-2_amd64.deb dist/*-2.x86_64.rpm
+          prior=compliance-profile-builder-1.1.2-linux-amd64.tar.gz
+          curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.2/$prior" -o "$work/$prior"
+          status=0
+          for format in deb rpm; do
+            bash "tools/test-$format-systemd.sh" "$work" 2>&1 | tee -a dist/test-report.txt || status=1
+          done
+          test "$status" = 0
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Check Go sources, races and fuzz targets
+        run: |
+          set -euo pipefail
           make check 2>&1 | tee -a dist/test-report.txt
           go tool cover -func=dist/coverage.out >> dist/test-report.txt
           make fuzz 2>&1 | tee -a dist/test-report.txt
@@ -67,14 +94,9 @@ jobs:
           gosec -fmt=json -out=dist/gosec.json ./...
           govulncheck -scan=module | tee dist/govulncheck.txt
           govulncheck ./... | tee -a dist/govulncheck.txt
-      - name: Build twice and test the installation package
+      - name: Validate XCCDF, OVAL and the shipped Go executable
         run: |
           set -euo pipefail
-          make native
-          cp dist/SHA256SUMS "$RUNNER_TEMP/first-build.sha256"
-          make native
-          cmp "$RUNNER_TEMP/first-build.sha256" dist/SHA256SUMS
-          bash tools/check-native.sh | tee -a dist/test-report.txt
           schema_commit=6805afb574f6adfc92ff203b1a524e8fb5b52455
           curl --fail --silent --show-error --location --retry 3 "https://codeload.github.com/OpenSCAP/openscap/tar.gz/$schema_commit" -o "$RUNNER_TEMP/openscap.tgz"
           echo "0e16d20711787d5d440224bf717b4b5541975ec0f30fec3ad23c6e53d1dc98f4  $RUNNER_TEMP/openscap.tgz" | sha256sum -c
@@ -92,19 +114,6 @@ jobs:
           prior="$RUNNER_TEMP/compliance-profile-builder-1.1.1-linux-amd64.tar.gz"
           curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.1/$(basename "$prior")" -o "$prior"
           sudo bash tools/test-network.sh "$prior" dist/*-linux-amd64.tar.gz 2>&1 | tee -a dist/test-report.txt
-      - name: Test DEB and RPM installation, upgrade and removal under systemd
-        run: |
-          set -euo pipefail
-          work="$RUNNER_TEMP/native"
-          mkdir -p "$work"
-          bash tools/native-packages.sh 2
-          cp dist/*.deb dist/*.rpm packaging/preflight "$work/"
-          rm dist/*-2_amd64.deb dist/*-2.x86_64.rpm
-          prior=compliance-profile-builder-1.1.2-linux-amd64.tar.gz
-          curl -fsSL --retry 3 "https://github.com/vda23/compliance-profile-builder/releases/download/v1.1.2/$prior" -o "$work/$prior"
-          sudo bash tools/test-native.sh deb "$work" 2>&1 | tee -a dist/test-report.txt
-          bash tools/test-rpm-systemd.sh "$work" 2>&1 | tee -a dist/test-report.txt
-          (cd dist && sha256sum -c SHA256SUMS)
       - name: Retain verified distribution and reports
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

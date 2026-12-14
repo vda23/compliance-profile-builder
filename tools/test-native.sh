@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Only run on a disposable systemd host without a previous installation.
-set -euo pipefail
+set -Eeuo pipefail
 format=${1:?deb or rpm}
 files=$(realpath "$2")
 name=compliance-profile-builder
@@ -8,6 +8,7 @@ root=/opt/$name
 payload=/usr/lib/$name
 units=/etc/systemd/system
 work=$(mktemp -d)
+trap 'echo "Failure at line $LINENO: $BASH_COMMAND" >&2' ERR
 trap 'code=$?; if ((code)); then journalctl -u "$name" -u "$name.socket" --no-pager -n 40; fi; rm -rf -- "$work"' EXIT
 [[ $EUID == 0 && -d /run/systemd/system && ! -e $root && ! -e $payload && ! -e /etc/$name ]]
 for u in "$name.service" "$name.socket"; do
